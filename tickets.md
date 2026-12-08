@@ -58,11 +58,12 @@
 - AC：底價、價目、order_key、月嫂加國內或海外都能唯一辨識一列。
 - DOD：同一鍵再寫入是更新。
 - DOR：T-004 的四表已建立。
-- 狀態：已交付
+- 狀態：未開始
 - 開始時間：2026-12-08 18:21
 - 完成時間：2026-12-08 18:23
 - 交付說明：主鍵：floor_prices(demand,scope,region,hours)、service_surcharges(demand,item,condition,scope)、case_surcharges(order_key)、caregiver_personal(caregiver_id,demand,scope)，寫入全用 ON CONFLICT DO UPDATE。月嫂表多帶 demand 一鍵，讓同一人當月嫂／育嬰師時不互蓋（T-031 要用）。驗證：pytest mod_quote/tests/test_e1_e2_tables.py 全部通過（test_T005：PRAGMA 主鍵相符、重灌後列數不變）。
 - 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T005_def_fixed_and_case_keys_identify_one_row（底價、價目、order_key 主鍵與定義檔鍵一致，同鍵再插入被擋）通過；test_T005_def_rewrite_same_key_updates_value（四表同鍵改值後列數不變、值已更新）通過；test_T005_def_caregiver_row_key_is_caregiver_plus_domestic_or_overseas 失敗：程式的月嫂個人表主鍵是 caregiver_id＋demand＋scope，比 AC 與 SRS 2.1「月嫂加國內或海外」多了服務類型，屬程式偏離，產品程式未改。
+- 備註（2026-12-09 依睿思指令重測）：pytest mod_quote/tests -k T005 共 4 項 3 通過，test_T005_def_caregiver_row_key_is_caregiver_plus_domestic_or_overseas 失敗（程式主鍵 caregiver_id＋demand＋scope）。未全過不得已交付，改未開始；程式與測試都沒改。卡在文件互相衝突，待睿思定：本票 AC「月嫂加國內或海外都能唯一辨識一列」、SRS 2.1「一位月嫂存國內、海外各一筆淨和」；但 SRS 2.3「個人加減價的金額檔位用這筆案件的服務類型，以及國內或海外」、T-031 AC「月嫂國內案件讀月嫂的國內淨和，不讀育嬰或海外」，個人加值定義檔月嫂／托育保母／育嬰師的加值扣分各不相同。主鍵不含服務類型，就存不下同一人不同服務類型的淨和。
 
 ## E2 / S2.2 / K2.2.1
 
@@ -358,6 +359,7 @@
 - 完成時間：2026-12-08 18:33
 - 交付說明：存附加費後同一推薦結果所有列一起改：右側全部＋新附加費，左側個人加減價不動，所有姓名下附加費一起換。
 - 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：畫面 mod_quote/tests/e2e_gap_rewrite_20261208.py 的 T028_ui_all_40_cells_left_side_unchanged 與 T028_ui_all_name_lines_show_new_surcharge 通過；T028_ui_all_40_cells_right_side_cache_plus_new_surcharge 失敗：40 格中 20 格右側＝快取＋400，另 20 格（缺服務人員人格特質兩區、沒有個人加減價資料的月嫂）沒有快取，右側維持「—」，不符 AC「每一列」；與 T-016、T-012 待決事項有關，產品程式未改。
+- 測試紀錄（2026-12-09 依睿思指令修正重跑）：原因是個人加減價只替 caregiver_profiles.csv 的 407 位算，推薦結果另列的缺人格特質月嫂（姓名不在人格特質表）沒有快取。personal.build_caregiver_records 改為照推薦端同一來源、同一列（mod_b 缺人格特質名單，同 caregiver_id 取最後一列）補算，缺項依 quote_formula personal_missing；可顯示的 2238 位全部有快取。E2E（run_e2e_retry.sh，e2e_gap_rewrite_20261208）16/16 通過，含 T028_ui_all_40_cells_right_side_cache_plus_new_surcharge 40/40。
 
 ## E5 個人加減價 / S5.1 / K5.1.1
 
@@ -469,6 +471,7 @@
 - 開始時間：2026-12-08 18:26
 - 完成時間：2026-12-08 18:26
 - 交付說明：compute_personal 不計配合度（加值、扣分兩邊都濾掉），定義檔的配合度規則原樣保留。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T037（定義檔仍有配合度；給了 0.9 配合度淨和也沒有該項）通過。
+- 測試紀錄（2026-12-09 依睿思指令修正重跑）：test_T037 依 2026-12-08 定案改寫（預期值讀定義檔：quote_formula exclusions 含配合度且與程式排除清單一致；個人加值定義檔的配合度規則留在 metric_definitions 並標「暫不計入報價」，三種服務類型加值／扣分清單都沒有配合度；配合度 0.9 與 0.1 時月嫂、托育保母國內海外淨和都不變、沒有配合度項目）。產品程式未改。pytest mod_quote/tests -k T037：1/1 通過；全套 91 項 90 通過（僅 T-005 主鍵 1 項沒過）。
 
 ## E5 / S5.4 / K5.4.2
 
