@@ -150,6 +150,7 @@
 - 開始時間：2026-12-08 18:23
 - 交付說明：personal.save_personal/get_personal：caregiver_personal 依 (caregiver_id, demand, scope) 存國內、海外各一筆，missing_json 存缺項名稱；識別沿用月嫂池 caregiver_id（與月嫂資料以姓名對檔，同名再比客服接案日期）。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T012 通過；真實資料 407 位月嫂中 406 位對到月嫂資料。
 - 備註：以姓名比對月嫂（407 位對到 406 位）是自訂判斷，依睿思指示撤回，待正式定義
+- 備註（2026-12-09 識別方式那一半，狀態維持未開始）：姓名＋手機的修改檔（/workspace/cares-caregiver-phone.patch）只套在暫存副本 /workspace/cares-t012-20261209/scratch 並重產月嫂池，沒有套用到副本 /workspace/cares-b77-full。暫存副本：月嫂池 422 位的 caregiver_id 全部改成姓名＋手機，但存檔的 caregiver_profiles.csv 在副本仍是舊的姓名 hash；personal.py 補算缺人格月嫂時仍用姓名 hash 對 caregiver_id，所以推薦端可顯示的 1025 位中有 603 位沒有個人加減價（T-028 會退步）。同名者：修改檔把人格特質只掛在舊版姓名去重留下的那一列，劉麗華、李麗琴、謝嘉容在池中各仍有一筆人格分數，不符睿思「同名都不串、分數留空」的定案。另 caregiver_personal 主鍵已依 00:27 定案改為 (caregiver_id, scope)，會使 T-031 沒過。因此不套用，T-012 維持未開始。
 
 ## E3 畫面 / S3.1 / K3.1.1
 
