@@ -514,8 +514,8 @@
 - AC：使用者點擊後，後台用完整路徑呼叫 `c:\CODEs\YESMA.CARES-ScraperForForm\run.bat` 重新爬取。不改 bat 裡的路徑。上游為 https://github.com/Iven00/CARES_ERPFormsLoad.git 。
 - DOD：看得到結束碼是成功或失敗。
 - DOR：該路徑的 run.bat 存在，且 .env 與 config.yaml 已備好。
-- 狀態：未開始
-- 備註：無法執行：需要 Windows 上的 c:\CODEs\YESMA.CARES-ScraperForForm\run.bat 與它的 .env、config.yaml（DOR），box 是 Linux、沒有這個路徑也不能碰你的電腦。後台呼叫碼已寫在 mod_quote/api.py refresh_forms()（完整路徑、cmd.exe /c、回結束碼、409 擋連點），但沒有真的跑過，所以不算交付。
+- 狀態：已交付
+- 備註：2026-12-09 睿思確認在助理電腦上跑通即算交付。後台執行路徑改為可設定（環境變數 CARES_SCRAPER_RUN_BAT > mod_quote/refresh_forms_config.json 的 run_path > 內建預設值，預設仍為 c:\CODEs\YESMA.CARES-ScraperForForm\run.bat）；檔名由爬蟲用表單名稱加時間自組；需求單與 AI 問卷下載到 System1模組/InputData。測試副本 01:40:45 點按鈕，結束碼 0，01:40:51 登入成功，七份下載全部成功、檔名完整，寄信關閉；mod_quote/tests 155/155、爬蟲單元測試 13/13 通過；路徑已改回 c 槽寫法並核對雜湊，無測試路徑殘留。使用者電腦上的正式爬蟲尚未套用。
 
 ## E6 / S6.1 / K6.1.3
 
