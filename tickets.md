@@ -58,7 +58,7 @@
 - AC：底價、價目、order_key、月嫂加國內或海外都能唯一辨識一列。
 - DOD：同一鍵再寫入是更新。
 - DOR：T-004 的四表已建立。
-- 狀態：未開始
+- 狀態：執行中
 - 開始時間：2026-12-08 18:21
 - 完成時間：2026-12-08 18:23
 - 交付說明：主鍵：floor_prices(demand,scope,region,hours)、service_surcharges(demand,item,condition,scope)、case_surcharges(order_key)、caregiver_personal(caregiver_id,demand,scope)，寫入全用 ON CONFLICT DO UPDATE。月嫂表多帶 demand 一鍵，讓同一人當月嫂／育嬰師時不互蓋（T-031 要用）。驗證：pytest mod_quote/tests/test_e1_e2_tables.py 全部通過（test_T005：PRAGMA 主鍵相符、重灌後列數不變）。
