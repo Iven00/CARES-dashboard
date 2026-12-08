@@ -1,0 +1,145 @@
+=== 1. LINT（48 張）
+PASS    T-001 warn: W05
+PASS    T-002 warn: W05
+HELD    T-003 [H02]: H02 前置條件非可觀察：已知道需求單時數欄的值是 4，不是 9 或 24（非可觀察（知識型條件））
+HELD    T-004 [H02]: H02 前置條件非可觀察：已決定資料庫檔放在本機 CARES 可寫目錄（非可觀察（決策型條件））
+PASS    T-005 (前置被擋: T-004[H02]) warn: W05
+PASS    T-006 warn: W05
+PASS    T-007 warn: W05
+PASS    T-008 warn: W05
+PASS    T-009 warn: W05
+PASS    T-010A
+PASS    T-010B
+PASS    T-011 warn: W05
+HELD    T-012 [H01]: H01 待討論（DISCUSSION）：月嫂的唯一識別要用哪個欄位？(a) 沿用現有月嫂識別欄位，請指名欄位；(b) 另定規則，請指名欄位組合；(c) 先用姓名�
+HELD    T-013 [H01]: H01 待討論（DISCUSSION）：這張執行中的票怎麼處理？(a) 照現有範圍跑完再驗；(b) 中止並封存，以「姓名下一行顯示 區域最低價／服務附加費」�
+PASS    T-014 warn: W05
+HELD    T-015 [H02]: H02 前置條件非可觀察：現有月嫂表欄位順序已知，月嫂級別欄還在（非可觀察（知識型條件））
+PASS    T-016 (前置被擋: T-015[H02]) warn: W05
+HELD    T-017 [H02]: H02 前置條件非可觀察：該列已有底價與個人加減價（非可觀察（未指向產出票））
+PASS    T-018 (前置被擋: T-012[H01]) warn: W05
+PASS    T-019 (前置被擋: T-017[H02]) warn: W05
+HELD    T-020A [H02]: H02 前置條件非可觀察：「案件已知服務類型」未指向產出票，見無法對應
+HELD    T-020B [H02]: H02 前置條件非可觀察：「案件已知國內或海外」未指向產出票，見無法對應
+PASS    T-021 (前置被擋: T-020A[H02], T-020B[H02]) warn: W05
+HELD    T-022 [H02]: H02 前置條件非可觀察：價目已能分出這五個項目（非可觀察（「價目已能分出」未指向票））
+HELD    T-023 [H02]: H02 前置條件非可觀察：大寶照顧四個條件都在價目裡（非可觀察（「條件都在價目裡」未指向票））
+HELD    T-024 [H02]: H02 前置條件非可觀察：價目有樓層費「每層」（非可觀察（「價目有樓層費」未指向票））
+HELD    T-025 [H02]: H02 前置條件非可觀察：已知價目裡可能有急迫項目，本票只做排除（非可觀察（知識型條件））
+PASS    T-026A (前置被擋: T-013[H01])
+HELD    T-026B [H02]: H02 前置條件非可觀察：多選選單由哪張票提供，上游未定義，見 Q9
+PASS    T-027 warn: W05
+PASS    T-028 (前置被擋: T-017[H02]) warn: W05
+PASS    T-029 warn: W05
+PASS    T-030 warn: W05
+HELD    T-031 [H02]: H02 前置條件非可觀察：非可觀察（「案件帶有服務類型」未指向產出票）
+PASS    T-032 warn: W05
+HELD    T-033A [H02]: H02 前置條件非可觀察：各計分項已能分辨「算得出」與「缺資料」：未指向產出票，非可觀察（見無法對應 NM-5）
+HELD    T-033B [H02]: H02 前置條件非可觀察：同 T-033A，非可觀察（見無法對應 NM-5）
+PASS    T-034 warn: W05
+HELD    T-035 [H01]: H01 待討論（DISCUSSION）：「服務小時數」讀月嫂資料的哪個欄位？(a) 請指名欄位；(b) 先標「上游未定義」並暫停這張票
+HELD    T-036 [H02]: H02 前置條件非可觀察：合約資料沒有標準歸因欄這件事已確認（非可觀察（確認型條件））
+PASS    T-037 warn: W05
+HELD    T-038 [H01]: H01 待討論（DISCUSSION）：T-038 怎麼處理？(a) 保留獨立，T-038 只驗科系金額；(b) 併入 T-030（需要 Task K5.4.2 併入 K5.1.2）；(c) 刪除重複部分，保留 T
+PASS    T-039 warn: W05
+PASS    T-040 warn: W05
+PASS    T-041 (前置被擋: T-044[H02]) warn: W05
+HELD    T-042 [H01]: H01 待討論（DISCUSSION）：T-042 怎麼處理？(a) 併入 T-041（K6.2.2 併入 K6.2.1）；(b) 併入 T-044；(c) 保留獨立，並指定它的交付物（例如一組自動化驗�
+PASS    T-043 warn: W05
+HELD    T-044 [H02]: H02 前置條件非可觀察：非可觀察（「已指定 input 資料夾」非產出）
+LINT total=48 pass=27 (其中前置被擋 8) held=21 refused=0
+=== 2. DRY-RUN
+2026-12-08 14:04:13 WARN W11 ORPHAN_RUNNING T-013: tickets.md 寫「執行中」但沒有本腳本的嘗試紀錄（非本腳本啟動）；不接管、不重派
+2026-12-08 14:04:13 DRYRUN would dispatch T-001 as ATT-20261208-140413-T-001-1 : /workspace/cares-b77/pwsh/pwsh -NoProfile -File /workspace/cares-dispatch-new/test/stub_worker.ps1 --workspace /workspa
+2026-12-08 14:04:13 DRYRUN would dispatch T-006 as ATT-20261208-140413-T-006-1 : /workspace/cares-b77/pwsh/pwsh -NoProfile -File /workspace/cares-dispatch-new/test/stub_worker.ps1 --workspace /workspa
+2026-12-08 14:04:13 DRYRUN would dispatch T-007 as ATT-20261208-140413-T-007-1 : /workspace/cares-b77/pwsh/pwsh -NoProfile -File /workspace/cares-dispatch-new/test/stub_worker.ps1 --workspace /workspa
+2026-12-08 14:04:13 DRYRUN would dispatch T-009 as ATT-20261208-140413-T-009-1 : /workspace/cares-b77/pwsh/pwsh -NoProfile -File /workspace/cares-dispatch-new/test/stub_worker.ps1 --workspace /workspa
+2026-12-08 14:04:13 DRYRUN would dispatch T-011 as ATT-20261208-140413-T-011-1 : /workspace/cares-b77/pwsh/pwsh -NoProfile -File /workspace/cares-dispatch-new/test/stub_worker.ps1 --workspace /workspa
+2026-12-08 14:04:13 WAIT T-029: 容量已滿 (5) [dry-run]
+2026-12-08 14:04:13 WAIT T-030: 容量已滿 (5) [dry-run]
+2026-12-08 14:04:13 WAIT T-032: 容量已滿 (5) [dry-run]
+2026-12-08 14:04:13 WAIT T-034: 容量已滿 (5) [dry-run]
+2026-12-08 14:04:13 WAIT T-037: 容量已滿 (5) [dry-run]
+2026-12-08 14:04:13 WAIT T-039: 容量已滿 (5) [dry-run]
+2026-12-08 14:04:13 WAIT T-040: 容量已滿 (5) [dry-run]
+dry-run 沒有改動 tickets.md；沙箱檔案：config.json dry.log lint.log report.json ticket_meta.json tickets.md ws （沒有 dispatch_state）
+=== 3. 受容量限制的實跑（capacity=5，stub，每張 3 秒）
+2026-12-08 14:04:13 WARN W11 ORPHAN_RUNNING T-013: tickets.md 寫「執行中」但沒有本腳本的嘗試紀錄（非本腳本啟動）；不接管、不重派
+2026-12-08 14:04:14 STATUS T-001 未開始 -> 執行中 (開始時間 2026-12-08 14:04:14, ATT-20261208-140413-T-001-1, slot W1)
+2026-12-08 14:04:15 STATUS T-006 未開始 -> 執行中 (開始時間 2026-12-08 14:04:14, ATT-20261208-140414-T-006-1, slot W2)
+2026-12-08 14:04:15 STATUS T-007 未開始 -> 執行中 (開始時間 2026-12-08 14:04:15, ATT-20261208-140415-T-007-1, slot W3)
+2026-12-08 14:04:16 STATUS T-009 未開始 -> 執行中 (開始時間 2026-12-08 14:04:16, ATT-20261208-140415-T-009-1, slot W4)
+2026-12-08 14:04:17 STATUS T-011 未開始 -> 執行中 (開始時間 2026-12-08 14:04:16, ATT-20261208-140416-T-011-1, slot W5)
+2026-12-08 14:04:17 WAIT T-029: 容量已滿 (5)
+2026-12-08 14:04:17 WAIT T-030: 容量已滿 (5)
+2026-12-08 14:04:17 WAIT T-032: 容量已滿 (5)
+2026-12-08 14:04:17 WAIT T-034: 容量已滿 (5)
+2026-12-08 14:04:17 WAIT T-037: 容量已滿 (5)
+2026-12-08 14:04:17 WAIT T-039: 容量已滿 (5)
+2026-12-08 14:04:17 WAIT T-040: 容量已滿 (5)
+2026-12-08 14:04:18 STATUS T-001 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:18 STATUS T-006 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:18 STATUS T-002 未開始 -> 執行中 (開始時間 2026-12-08 14:04:18, ATT-20261208-140418-T-002-1, slot W1)
+2026-12-08 14:04:19 STATUS T-029 未開始 -> 執行中 (開始時間 2026-12-08 14:04:19, ATT-20261208-140418-T-029-1, slot W2)
+2026-12-08 14:04:20 STATUS T-007 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:20 STATUS T-009 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:20 STATUS T-011 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:21 STATUS T-008 未開始 -> 執行中 (開始時間 2026-12-08 14:04:20, ATT-20261208-140420-T-008-1, slot W3)
+2026-12-08 14:04:21 STATUS T-010A 未開始 -> 執行中 (開始時間 2026-12-08 14:04:21, ATT-20261208-140421-T-010A-1, slot W4)
+2026-12-08 14:04:22 STATUS T-010B 未開始 -> 執行中 (開始時間 2026-12-08 14:04:22, ATT-20261208-140421-T-010B-1, slot W5)
+2026-12-08 14:04:22 WAIT T-027: 容量已滿 (5)
+2026-12-08 14:04:23 STATUS T-002 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:23 STATUS T-029 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:24 STATUS T-027 未開始 -> 執行中 (開始時間 2026-12-08 14:04:23, ATT-20261208-140423-T-027-1, slot W1)
+2026-12-08 14:04:24 STATUS T-030 未開始 -> 執行中 (開始時間 2026-12-08 14:04:24, ATT-20261208-140424-T-030-1, slot W2)
+2026-12-08 14:04:26 STATUS T-008 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:26 STATUS T-010A 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:26 STATUS T-010B 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:26 STATUS T-014 未開始 -> 執行中 (開始時間 2026-12-08 14:04:26, ATT-20261208-140426-T-014-1, slot W3)
+2026-12-08 14:04:27 STATUS T-032 未開始 -> 執行中 (開始時間 2026-12-08 14:04:26, ATT-20261208-140426-T-032-1, slot W4)
+2026-12-08 14:04:27 STATUS T-034 未開始 -> 執行中 (開始時間 2026-12-08 14:04:27, ATT-20261208-140427-T-034-1, slot W5)
+2026-12-08 14:04:29 STATUS T-027 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:29 STATUS T-030 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:29 STATUS T-037 未開始 -> 執行中 (開始時間 2026-12-08 14:04:29, ATT-20261208-140429-T-037-1, slot W1)
+2026-12-08 14:04:30 STATUS T-039 未開始 -> 執行中 (開始時間 2026-12-08 14:04:29, ATT-20261208-140429-T-039-1, slot W2)
+2026-12-08 14:04:31 STATUS T-014 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:31 STATUS T-032 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:31 STATUS T-034 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:32 STATUS T-040 未開始 -> 執行中 (開始時間 2026-12-08 14:04:31, ATT-20261208-140431-T-040-1, slot W3)
+2026-12-08 14:04:33 STATUS T-037 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:34 STATUS T-039 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:35 STATUS T-040 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:36 STATUS T-043 未開始 -> 執行中 (開始時間 2026-12-08 14:04:35, ATT-20261208-140435-T-043-1, slot W1)
+2026-12-08 14:04:39 STATUS T-043 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:04:39 IDLE 無執行中、無可派 (剩 28 張未開始，待驗收 0)
+=== 4. 斷言
+mx_concurrency=5 expected_delivered=19 delivered=19 held=21 untouched=28
+PASS  48 張票
+PASS  refused=0（填好的票全部通過規則，沒有 L/G 錯誤）
+PASS  held=21（5 待討論 H01 + 16 非可觀察 H02）
+PASS  pass=27
+PASS  H01 恰為 5 張待討論票
+PASS  H02 恰為 16 張 ⚠ 票
+PASS  只出現 H01/H02 原因碼（無 G/L 碼）
+PASS  沒有 G02 循環、沒有 G01/G03/G04/G05
+PASS  T-010A、T-010B 被接受（後綴票號 OK）
+PASS  T-021 前置 = T-020A + T-020B
+PASS  T-021 meta.upstream 鍵 = {T-020A,T-020B}
+PASS  T-021 被擋原因指向 T-020A/T-020B
+PASS  每張 H01 有具體問題文字
+PASS  dry-run 計畫 ≤5 張（容量）
+PASS  dry-run 沒有排入任何 HELD 票
+PASS  dry-run 對每張 HELD 票印出原因碼
+PASS  dry-run 有容量等待訊息
+PASS  實跑最大並行 ≤5（槽位占用區間）
+PASS  同一槽位的占用區間沒有重疊
+PASS  只用到設定檔的 5 個槽位
+PASS  實跑確實撞到容量上限（出現「容量已滿 (5)」）
+PASS  已交付集合 = 預期（READY 且整條上游鏈都 READY）= 19 張
+PASS  所有 HELD 票沒被派（仍未開始，T-013 仍是原本的執行中）
+PASS  READY 但上游被擋的 8 張沒開始
+PASS  已交付的票都有 嘗試／開始時間／結束時間
+PASS  T-021 與其前置 T-020A/B 都沒被派
+PASS  實跑 log 沒有 FATAL
+PASS  實跑以 IDLE 結束
+sim48: 28 passed, 0 failed

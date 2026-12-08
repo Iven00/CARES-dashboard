@@ -1,0 +1,162 @@
+{
+  "schema": "F-0.4",
+  "tickets": {
+    "T-S01": {
+      "version": "1",
+      "parent_task": "K9.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "讀取"
+      ],
+      "allowed_scope": [
+        "sim/a.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-S02": {
+      "version": "1",
+      "parent_task": "K9.1.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "sim/b.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {
+        "T-S01": {
+          "artifact": "sim/a.txt",
+          "artifact_path": "sim/a.txt",
+          "evidence": "dispatch_state/evidence/T-S01.json"
+        }
+      }
+    },
+    "T-S03": {
+      "version": "1",
+      "parent_task": "K9.1.3",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "sim/c.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-S04": {
+      "version": "1",
+      "parent_task": "K9.1.4",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "sim/d.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {
+        "T-S03": {
+          "artifact": "sim/c.txt",
+          "artifact_path": "sim/c.txt",
+          "evidence": "dispatch_state/evidence/T-S03.json"
+        }
+      }
+    },
+    "T-S05": {
+      "version": "1",
+      "parent_task": "K9.2.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "按鈕",
+        "呼叫爬蟲",
+        "更新資料"
+      ],
+      "allowed_scope": [
+        "run.html",
+        "scraper/run.bat"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-S06": {
+      "version": "1",
+      "parent_task": "K9.2.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-S07": {
+      "version": "1",
+      "parent_task": "K9.3.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "sim/g.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {
+        "T-S08": {
+          "artifact": "g",
+          "evidence": "e"
+        }
+      }
+    },
+    "T-S08": {
+      "version": "1",
+      "parent_task": "K9.3.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "sim/h.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {
+        "T-S07": {
+          "artifact": "h",
+          "evidence": "e"
+        }
+      }
+    },
+    "T-S09": {
+      "version": "1",
+      "parent_task": "K9.1.5",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "sim/a.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    }
+  }
+}

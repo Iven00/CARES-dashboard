@@ -1,0 +1,1582 @@
+{
+  "schema": "F-0.5",
+  "_note": "由 build_sim48.py 從重拆分提案機械產生；Owner 為模擬假設（Q10 未答）；allowed_paths 為模擬用 sim48/<票>.txt。",
+  "tickets": {
+    "T-001": {
+      "version": "1",
+      "parent_task": "K1.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "後台讀取報價公式"
+      ],
+      "allowed_scope": [
+        "後台讀取報價公式檔，讀到的公式為每日最終報價＝區域最低價＋服務附加費＋個人加減價；讀取失敗不改用別的公式"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-001.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "quote_formula.json 已在市場行情資料夾",
+          "kind": "file",
+          "ref": "quote_formula.json",
+          "observable": true,
+          "verify": "檔案存在於工作區（派工前由程式檢查）"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-002": {
+      "version": "1",
+      "parent_task": "K1.1.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "單位定為每日新台幣"
+      ],
+      "allowed_scope": [
+        "確認單位為每日、新台幣，與公式檔 meta 一致，並能在畫面或介面說明指出"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-002.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-001 已交付（DoR：T-001 已能讀到 meta）",
+          "kind": "ticket",
+          "ref": "T-001",
+          "observable": true,
+          "verify": "上游 T-001 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-001": {
+          "artifact": "上游 T-001 已交付：讀取失敗時不改用別的公式。",
+          "artifact_path": "sim48/T-001.txt",
+          "evidence": "dispatch_state/evidence/T-001.json"
+        }
+      }
+    },
+    "T-003": {
+      "version": "1",
+      "parent_task": "K1.2.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "4 小時不查底價"
+      ],
+      "allowed_scope": [
+        "服務時數為 4 時不顯示區域最低價金額，說明文字註明需求單無 4 小時需求"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-003.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "已知道需求單時數欄的值是 4，不是 9 或 24（非可觀察（知識型條件））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-004": {
+      "version": "1",
+      "parent_task": "K2.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "建立 SQLite 與四張表"
+      ],
+      "allowed_scope": [
+        "建立 SQLite 與四張表（區域最低價、服務附加費、案件服務附加費、月嫂個人加減價），第二次建立不刪已有案件列"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-004.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "已決定資料庫檔放在本機 CARES 可寫目錄（非可觀察（決策型條件））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-005": {
+      "version": "1",
+      "parent_task": "K2.1.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "定四張表的主鍵"
+      ],
+      "allowed_scope": [
+        "為四張表定主鍵，使每列可唯一辨識；同鍵再寫入是更新"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-005.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-004 已交付（DoR：T-004 的四表已建立）",
+          "kind": "ticket",
+          "ref": "T-004",
+          "observable": true,
+          "verify": "上游 T-004 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-004": {
+          "artifact": "上游 T-004 已交付：第二次建立不刪除已有的案件列。",
+          "artifact_path": "sim48/T-004.txt",
+          "evidence": "dispatch_state/evidence/T-004.json"
+        }
+      }
+    },
+    "T-006": {
+      "version": "1",
+      "parent_task": "K2.2.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "灌入區域最低價"
+      ],
+      "allowed_scope": [
+        "把區域最低價從 market_floor_prices.json 灌入資料庫，列數與 records 相同"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-006.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "JSON 的 floor_prices 與 records 可讀",
+          "kind": "observation",
+          "ref": "JSON 的 floor_prices 與 records 可讀",
+          "observable": true,
+          "verify": "DoR 原文所述事實（資料表／欄位／畫面）；程式不自動驗證，需外部確認"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-007": {
+      "version": "1",
+      "parent_task": "K2.2.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "灌入六區縣市對照"
+      ],
+      "allowed_scope": [
+        "把六區縣市對照（含「臺／台」異體字、桃竹僅桃園新竹）灌入，六區名稱與 JSON 一致"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-007.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "JSON 的「區域對照」已含 R1 到 R6",
+          "kind": "observation",
+          "ref": "JSON 的「區域對照」已含 R1 到 R6",
+          "observable": true,
+          "verify": "DoR 原文所述事實（資料表／欄位／畫面）；程式不自動驗證，需外部確認"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-008": {
+      "version": "1",
+      "parent_task": "K2.2.3",
+      "owner": "Cursor worker pool",
+      "features": [
+        "需求單地區對到六區"
+      ],
+      "allowed_scope": [
+        "把需求單地區對到六區（如臺北市內湖區→北北基），「國外」不對進六區"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-008.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-007 已交付（DoR：T-007 的縣市清單已在庫）",
+          "kind": "ticket",
+          "ref": "T-007",
+          "observable": true,
+          "verify": "上游 T-007 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-007": {
+          "artifact": "上游 T-007 已交付：六區名稱與 JSON「區域對照」一致。",
+          "artifact_path": "sim48/T-007.txt",
+          "evidence": "dispatch_state/evidence/T-007.json"
+        }
+      }
+    },
+    "T-009": {
+      "version": "1",
+      "parent_task": "K2.3.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "灌入服務附加費價目"
+      ],
+      "allowed_scope": [
+        "把服務附加費價目從 service_surcharges.json 灌入，一列含類型、項目、條件、國內海外、金額"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-009.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "service_surcharges.json 可讀",
+          "kind": "file",
+          "ref": "service_surcharges.json",
+          "observable": true,
+          "verify": "檔案存在於工作區（派工前由程式檢查）"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-010A": {
+      "version": "1",
+      "parent_task": "K2.3.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "固定表與爬蟲分開重灌：只更新 input"
+      ],
+      "allowed_scope": [
+        "「更新表單資料」只更新 input；不覆蓋區域最低價與服務附加費價目"
+      ],
+      "excluded_scope": [
+        "重灌固定表的入口（T-010B）",
+        "爬蟲本身（T-040、T-044）",
+        "個人加減價重算（T-041）"
+      ],
+      "allowed_paths": [
+        "sim48/T-010A.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-006 已交付（DoR：DoR「已灌過一次」（觀察：區域最低價表與價目表已有資料列）；證據＝T-006 DoD 列數同 records、T-009 DoD 與 service_surcharges.json 一致）",
+          "kind": "ticket",
+          "ref": "T-006",
+          "observable": true,
+          "verify": "上游 T-006 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "上游 T-009 已交付（DoR：DoR「已灌過一次」（觀察：區域最低價表與價目表已有資料列）；證據＝T-006 DoD 列數同 records、T-009 DoD 與 service_surcharges.json 一致）",
+          "kind": "ticket",
+          "ref": "T-009",
+          "observable": true,
+          "verify": "上游 T-009 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-006": {
+          "artifact": "上游 T-006 已交付：列數與 market_floor_prices.json 的 records 相同。",
+          "artifact_path": "sim48/T-006.txt",
+          "evidence": "dispatch_state/evidence/T-006.json"
+        },
+        "T-009": {
+          "artifact": "上游 T-009 已交付：與 service_surcharges.json 的計價列一致。",
+          "artifact_path": "sim48/T-009.txt",
+          "evidence": "dispatch_state/evidence/T-009.json"
+        }
+      },
+      "split_from": "T-010"
+    },
+    "T-010B": {
+      "version": "1",
+      "parent_task": "K2.3.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "固定表與爬蟲分開重灌：固定表單獨重灌入口"
+      ],
+      "allowed_scope": [
+        "提供重灌區域最低價與服務附加費價目兩張固定表的單獨入口，不綁在爬蟲成功之後"
+      ],
+      "excluded_scope": [
+        "更新 input 的流程（T-010A）",
+        "入口形式（命令、按鈕或其他）：上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-010B.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-006 已交付（DoR：DoR「已灌過一次」（觀察：兩張固定表已有資料列）；證據同上）",
+          "kind": "ticket",
+          "ref": "T-006",
+          "observable": true,
+          "verify": "上游 T-006 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "上游 T-009 已交付（DoR：DoR「已灌過一次」（觀察：兩張固定表已有資料列）；證據同上）",
+          "kind": "ticket",
+          "ref": "T-009",
+          "observable": true,
+          "verify": "上游 T-009 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-006": {
+          "artifact": "上游 T-006 已交付：列數與 market_floor_prices.json 的 records 相同。",
+          "artifact_path": "sim48/T-006.txt",
+          "evidence": "dispatch_state/evidence/T-006.json"
+        },
+        "T-009": {
+          "artifact": "上游 T-009 已交付：與 service_surcharges.json 的計價列一致。",
+          "artifact_path": "sim48/T-009.txt",
+          "evidence": "dispatch_state/evidence/T-009.json"
+        }
+      },
+      "split_from": "T-010"
+    },
+    "T-011": {
+      "version": "1",
+      "parent_task": "K2.4.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "以 order_key 存案件附加費"
+      ],
+      "allowed_scope": [
+        "以 order_key 存案件附加費，讀回加總等於勾選金額之和；同人兩種服務為兩筆"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-011.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "案件已有 order_key",
+          "kind": "observation",
+          "ref": "案件已有 order_key",
+          "observable": true,
+          "verify": "DoR 原文所述事實（資料表／欄位／畫面）；程式不自動驗證，需外部確認"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-012": {
+      "version": "1",
+      "parent_task": "K2.5.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "存月嫂國內海外淨和"
+      ],
+      "allowed_scope": [
+        "存月嫂國內、海外兩筆淨和，缺項名稱隨筆讀出；依案件只取一筆"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-012.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "月嫂有穩定的識別，不以姓名單獨當唯一鍵時要先定規則。此票開工前先用現有月嫂識別。",
+          "kind": "observation",
+          "ref": "月嫂有穩定的識別，不以姓名單獨當唯一鍵時要先定規則。此票開工前先用現有月嫂識別。",
+          "observable": true,
+          "verify": "DoR 原文；本票已列待討論，不派工"
+        }
+      ],
+      "upstream": {},
+      "hold": {
+        "code": "DISCUSSION",
+        "question": "月嫂的唯一識別要用哪個欄位？(a) 沿用現有月嫂識別欄位，請指名欄位；(b) 另定規則，請指名欄位組合；(c) 先用姓名暫代，並記為風險",
+        "why": "DoR 寫「月嫂識別規則未定，不以姓名單獨當唯一鍵時要先定規則，開工前先用現有月嫂識別」。上游 SRS 2.1、2.3 沒有定義識別欄位。T-005 的主鍵也受影響。"
+      }
+    },
+    "T-013": {
+      "version": "1",
+      "parent_task": "K3.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "姓名下顯示底價／附加費"
+      ],
+      "allowed_scope": [
+        "月嫂姓名下、服務類型下一行顯示區域最低價與服務附加費兩個數，中間斜線"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-013.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "推薦結果已能畫出月嫂姓名與服務類型。",
+          "kind": "observation",
+          "ref": "推薦結果已能畫出月嫂姓名與服務類型。",
+          "observable": true,
+          "verify": "DoR 原文；本票已列待討論，不派工"
+        }
+      ],
+      "upstream": {},
+      "hold": {
+        "code": "DISCUSSION",
+        "question": "這張執行中的票怎麼處理？(a) 照現有範圍跑完再驗；(b) 中止並封存，以「姓名下一行顯示 區域最低價／服務附加費」重開新票；(c) 保留，把超出的部分另開票，請說明超出了什麼",
+        "why": "狀態「執行中」（開始時間 2026-12-08 12:56），且範圍曾超出。01.03.12.05「拆票重試」要求原票封存與重新檢查 DoR，執行中的票是否改動屬判斷。"
+      }
+    },
+    "T-014": {
+      "version": "1",
+      "parent_task": "K3.1.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "用四個鍵查底價"
+      ],
+      "allowed_scope": [
+        "用四個鍵（服務類型、國內海外、區域、9H/24H）查底價；查無不顯示成 0"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-014.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-006 已交付（DoR：T-006、T-008 已完成）",
+          "kind": "ticket",
+          "ref": "T-006",
+          "observable": true,
+          "verify": "上游 T-006 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "上游 T-008 已交付（DoR：T-006、T-008 已完成）",
+          "kind": "ticket",
+          "ref": "T-008",
+          "observable": true,
+          "verify": "上游 T-008 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-006": {
+          "artifact": "上游 T-006 已交付：列數與 market_floor_prices.json 的 records 相同。",
+          "artifact_path": "sim48/T-006.txt",
+          "evidence": "dispatch_state/evidence/T-006.json"
+        },
+        "T-008": {
+          "artifact": "上游 T-008 已交付：「國外」不會對進六區。",
+          "artifact_path": "sim48/T-008.txt",
+          "evidence": "dispatch_state/evidence/T-008.json"
+        }
+      }
+    },
+    "T-015": {
+      "version": "1",
+      "parent_task": "K3.2.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "只加一欄加值／報價"
+      ],
+      "allowed_scope": [
+        "月嫂級別右邊只加一欄「加值／報價」，沒有另一欄叫「報價」"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-015.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "現有月嫂表欄位順序已知，月嫂級別欄還在（非可觀察（知識型條件））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-016": {
+      "version": "1",
+      "parent_task": "K3.2.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "斜線顯示兩個數"
+      ],
+      "allowed_scope": [
+        "該欄格子以斜線顯示 {個人加減價}/{每日最終報價}，兩數都能讀到"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-016.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-015 已交付（DoR：T-015 的欄已出現）",
+          "kind": "ticket",
+          "ref": "T-015",
+          "observable": true,
+          "verify": "上游 T-015 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-015": {
+          "artifact": "上游 T-015 已交付：沒有另一欄名叫「報價」。",
+          "artifact_path": "sim48/T-015.txt",
+          "evidence": "dispatch_state/evidence/T-015.json"
+        }
+      }
+    },
+    "T-017": {
+      "version": "1",
+      "parent_task": "K3.3.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "快取底價加個人加減價"
+      ],
+      "allowed_scope": [
+        "每列快取＝區域最低價＋個人加減價；附加費改變時快取數字不變"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-017.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "該列已有底價與個人加減價（非可觀察（未指向產出票））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-018": {
+      "version": "1",
+      "parent_task": "K3.3.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "最終報價不寫入月嫂列"
+      ],
+      "allowed_scope": [
+        "月嫂個人加減價表不存每日最終報價；重載後右側數字仍＝快取＋案件附加費"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-018.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-012 已交付（DoR：T-012 的表結構已定）",
+          "kind": "ticket",
+          "ref": "T-012",
+          "observable": true,
+          "verify": "上游 T-012 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-012": {
+          "artifact": "上游 T-012 已交付：依案件的國內或海外只取到一筆。",
+          "artifact_path": "sim48/T-012.txt",
+          "evidence": "dispatch_state/evidence/T-012.json"
+        }
+      }
+    },
+    "T-019": {
+      "version": "1",
+      "parent_task": "K3.3.3",
+      "owner": "Cursor worker pool",
+      "features": [
+        "附加費變動只做批次加法"
+      ],
+      "allowed_scope": [
+        "附加費變動時只做批次加法（快取＋新附加費），不重查底價表與個人表"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-019.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-017 已交付（DoR：T-017 的快取已在畫面上）",
+          "kind": "ticket",
+          "ref": "T-017",
+          "observable": true,
+          "verify": "上游 T-017 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-017": {
+          "artifact": "上游 T-017 已交付：附加費改變時這份快取的數字不變。",
+          "artifact_path": "sim48/T-017.txt",
+          "evidence": "dispatch_state/evidence/T-017.json"
+        }
+      }
+    },
+    "T-020A": {
+      "version": "1",
+      "parent_task": "K4.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "選單依案件過濾：依服務類型"
+      ],
+      "allowed_scope": [
+        "月嫂案件的勾選選單不出現育嬰師專屬項；選到的金額與價目表該列相同"
+      ],
+      "excluded_scope": [
+        "國內或海外金額的選擇（T-020B）"
+      ],
+      "allowed_paths": [
+        "sim48/T-020A.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-009 已交付（DoR：DoR「價目已入庫」（觀察：價目表有資料列））",
+          "kind": "ticket",
+          "ref": "T-009",
+          "observable": true,
+          "verify": "上游 T-009 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "「案件已知服務類型」未指向產出票，見無法對應",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {
+        "T-009": {
+          "artifact": "上游 T-009 已交付：與 service_surcharges.json 的計價列一致。",
+          "artifact_path": "sim48/T-009.txt",
+          "evidence": "dispatch_state/evidence/T-009.json"
+        }
+      },
+      "split_from": "T-020"
+    },
+    "T-020B": {
+      "version": "1",
+      "parent_task": "K4.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "選單依案件過濾：依國內或海外"
+      ],
+      "allowed_scope": [
+        "國內案件的選單項目使用國內金額（海外用海外金額）；選到的金額與價目表該列相同"
+      ],
+      "excluded_scope": [
+        "依服務類型過濾育嬰師專屬項（T-020A）"
+      ],
+      "allowed_paths": [
+        "sim48/T-020B.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-009 已交付（DoR：DoR「價目已入庫」（觀察：價目表有資料列））",
+          "kind": "ticket",
+          "ref": "T-009",
+          "observable": true,
+          "verify": "上游 T-009 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "「案件已知國內或海外」未指向產出票，見無法對應",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {
+        "T-009": {
+          "artifact": "上游 T-009 已交付：與 service_surcharges.json 的計價列一致。",
+          "artifact_path": "sim48/T-009.txt",
+          "evidence": "dispatch_state/evidence/T-009.json"
+        }
+      },
+      "split_from": "T-020"
+    },
+    "T-021": {
+      "version": "1",
+      "parent_task": "K4.1.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "跨項目可同時勾"
+      ],
+      "allowed_scope": [
+        "跨項目可同時勾（樓層費、餐費、雙胞胎），加總含三者"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-021.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-020A 已交付（DoR：原 DoR「T-020 的選單已能列出這三項」；T-020 已拆，需兩張都完成（觀察：選單列出樓層費、餐費、雙胞胎））",
+          "kind": "ticket",
+          "ref": "T-020A",
+          "observable": true,
+          "verify": "上游 T-020A 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "上游 T-020B 已交付（DoR：原 DoR「T-020 的選單已能列出這三項」；T-020 已拆，需兩張都完成（觀察：選單列出樓層費、餐費、雙胞胎））",
+          "kind": "ticket",
+          "ref": "T-020B",
+          "observable": true,
+          "verify": "上游 T-020B 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-020A": {
+          "artifact": "上游 T-020A 已交付：選到的金額與價目表該列相同。",
+          "artifact_path": "sim48/T-020A.txt",
+          "evidence": "dispatch_state/evidence/T-020A.json"
+        },
+        "T-020B": {
+          "artifact": "上游 T-020B 已交付：選到的金額與價目表該列相同。",
+          "artifact_path": "sim48/T-020B.txt",
+          "evidence": "dispatch_state/evidence/T-020B.json"
+        }
+      }
+    },
+    "T-022": {
+      "version": "1",
+      "parent_task": "K4.1.3",
+      "owner": "Cursor worker pool",
+      "features": [
+        "同項目單選"
+      ],
+      "allowed_scope": [
+        "同住人數、居住環境、飲食、寵物、代買菜各自只留一個選項；改選後舊項不留在加總"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-022.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "價目已能分出這五個項目（非可觀察（「價目已能分出」未指向票））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-023": {
+      "version": "1",
+      "parent_task": "K4.1.4",
+      "owner": "Cursor worker pool",
+      "features": [
+        "大寶四項上限 400"
+      ],
+      "allowed_scope": [
+        "大寶照顧四項可複選，合計超過 400 以 400 入加總，未滿用實際和"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-023.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "大寶照顧四個條件都在價目裡（非可觀察（「條件都在價目裡」未指向票））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-024": {
+      "version": "1",
+      "parent_task": "K4.1.5",
+      "owner": "Cursor worker pool",
+      "features": [
+        "樓層費依層數計價"
+      ],
+      "allowed_scope": [
+        "樓層費依層數計價（層數×100），畫面為輸入層數而非單一勾選"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-024.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "價目有樓層費「每層」（非可觀察（「價目有樓層費」未指向票））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-025": {
+      "version": "1",
+      "parent_task": "K4.1.6",
+      "owner": "Cursor worker pool",
+      "features": [
+        "急迫加價不進選單"
+      ],
+      "allowed_scope": [
+        "選單排除急迫加價，案件加總不含它"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-025.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "已知價目裡可能有急迫項目，本票只做排除（非可觀察（知識型條件））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-026A": {
+      "version": "1",
+      "parent_task": "K4.2.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "未勾選顯示 0：顯示"
+      ],
+      "allowed_scope": [
+        "未存過勾選的案件，附加費位置顯示 0；畫面上沒有「未輸入」"
+      ],
+      "excluded_scope": [
+        "點 0 打開選單（T-026B）"
+      ],
+      "allowed_paths": [
+        "sim48/T-026A.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-013 已交付（DoR：DoR「姓名下的附加費位置已由 T-013 留出」（觀察：姓名下有附加費位置））",
+          "kind": "ticket",
+          "ref": "T-013",
+          "observable": true,
+          "verify": "上游 T-013 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-013": {
+          "artifact": "上游 T-013 已交付：看得到區域最低價與服務附加費。",
+          "artifact_path": "sim48/T-013.txt",
+          "evidence": "dispatch_state/evidence/T-013.json"
+        }
+      },
+      "split_from": "T-026"
+    },
+    "T-026B": {
+      "version": "1",
+      "parent_task": "K4.2.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "未勾選顯示 0：點 0 開選單"
+      ],
+      "allowed_scope": [
+        "點附加費位置的 0 會打開多選選單"
+      ],
+      "excluded_scope": [
+        "0 的顯示（T-026A）",
+        "選單內容與過濾（T-020A、T-020B、T-021 至 T-025）"
+      ],
+      "allowed_paths": [
+        "sim48/T-026B.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-026A 已交付（DoR：0 已顯示在畫面上（觀察：附加費位置出現 0））",
+          "kind": "ticket",
+          "ref": "T-026A",
+          "observable": true,
+          "verify": "上游 T-026A 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "多選選單由哪張票提供，上游未定義，見 Q9",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {
+        "T-026A": {
+          "artifact": "上游 T-026A 已交付：畫面上沒有「未輸入」。",
+          "artifact_path": "sim48/T-026A.txt",
+          "evidence": "dispatch_state/evidence/T-026A.json"
+        }
+      },
+      "split_from": "T-026"
+    },
+    "T-027": {
+      "version": "1",
+      "parent_task": "K4.3.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "存檔只寫一筆案件"
+      ],
+      "allowed_scope": [
+        "一次儲存只寫該 order_key 一列，其他案件勾選不變"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-027.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-011 已交付（DoR：T-011 已能依 order_key 寫入）",
+          "kind": "ticket",
+          "ref": "T-011",
+          "observable": true,
+          "verify": "上游 T-011 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-011": {
+          "artifact": "上游 T-011 已交付：同一人的兩種服務是兩筆 order_key。",
+          "artifact_path": "sim48/T-011.txt",
+          "evidence": "dispatch_state/evidence/T-011.json"
+        }
+      }
+    },
+    "T-028": {
+      "version": "1",
+      "parent_task": "K4.3.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "所有列一起改右側報價"
+      ],
+      "allowed_scope": [
+        "同一推薦結果每一列斜線右側一起改為快取＋新附加費，左側個人加減價不變"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-028.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-019 已交付（DoR：T-019 的加法已可對一列執行）",
+          "kind": "ticket",
+          "ref": "T-019",
+          "observable": true,
+          "verify": "上游 T-019 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-019": {
+          "artifact": "上游 T-019 已交付：這次更新不重查底價表與個人表。",
+          "artifact_path": "sim48/T-019.txt",
+          "evidence": "dispatch_state/evidence/T-019.json"
+        }
+      }
+    },
+    "T-029": {
+      "version": "1",
+      "parent_task": "K5.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "淨和只含加值與扣分"
+      ],
+      "allowed_scope": [
+        "淨和只含加值金額與扣分金額，無第三類金額進入"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-029.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "personal_value_add_definitions.json 的加值與扣分區段可讀",
+          "kind": "file",
+          "ref": "personal_value_add_definitions.json",
+          "observable": true,
+          "verify": "檔案存在於工作區（派工前由程式檢查）"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-030": {
+      "version": "1",
+      "parent_task": "K5.1.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "入職門檻不進淨和"
+      ],
+      "allowed_scope": [
+        "入職門檻（證照類別、科系文字）不產生金額；定義檔保留該區段並標記不計入"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-030.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "定義檔入職門檻已標不計入個人加減價",
+          "kind": "observation",
+          "ref": "定義檔入職門檻已標不計入個人加減價",
+          "observable": true,
+          "verify": "DoR 原文所述事實（資料表／欄位／畫面）；程式不自動驗證，需外部確認"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-031": {
+      "version": "1",
+      "parent_task": "K5.1.3",
+      "owner": "Cursor worker pool",
+      "features": [
+        "依服務類型與國內海外取淨和"
+      ],
+      "allowed_scope": [
+        "依案件的服務類型與國內海外，取對應的月嫂淨和"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-031.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-012 已交付（DoR：T-012 已能存兩筆；案件帶有服務類型）",
+          "kind": "ticket",
+          "ref": "T-012",
+          "observable": true,
+          "verify": "上游 T-012 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "非可觀察（「案件帶有服務類型」未指向產出票）",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {
+        "T-012": {
+          "artifact": "上游 T-012 已交付：依案件的國內或海外只取到一筆。",
+          "artifact_path": "sim48/T-012.txt",
+          "evidence": "dispatch_state/evidence/T-012.json"
+        }
+      }
+    },
+    "T-032": {
+      "version": "1",
+      "parent_task": "K5.2.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "計算缺證扣分"
+      ],
+      "allowed_scope": [
+        "計算缺證扣分：國內 −100、海外 −200，缺兩類以上只扣一次；證照齊備為 0"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-032.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "月嫂資料有相關證照名稱、受訓單位、是否有保母證",
+          "kind": "observation",
+          "ref": "月嫂資料有相關證照名稱、受訓單位、是否有保母證",
+          "observable": true,
+          "verify": "DoR 原文所述事實（資料表／欄位／畫面）；程式不自動驗證，需外部確認"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-033A": {
+      "version": "1",
+      "parent_task": "K5.3.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "組出缺項標記：要扣分的缺項"
+      ],
+      "allowed_scope": [
+        "缺項若規則要扣分，直接扣進淨和並標「缺項」"
+      ],
+      "excluded_scope": [
+        "不用扣分的缺項（T-033B）",
+        "缺證、年資、小時數、解約率各項的計算規則（T-032、T-034、T-035、T-036）"
+      ],
+      "allowed_paths": [
+        "sim48/T-033A.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "各計分項已能分辨「算得出」與「缺資料」：未指向產出票，非可觀察（見無法對應 NM-5）",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {},
+      "split_from": "T-033"
+    },
+    "T-033B": {
+      "version": "1",
+      "parent_task": "K5.3.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "組出缺項標記：不用扣分的缺項"
+      ],
+      "allowed_scope": [
+        "無需扣分的缺項該項填 0 並標「缺項」；金額為 0 的缺項仍列出名稱"
+      ],
+      "excluded_scope": [
+        "要扣分的缺項（T-033A）",
+        "「缺項」標記在畫面的顯示位置：上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-033B.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "同 T-033A，非可觀察（見無法對應 NM-5）",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {},
+      "split_from": "T-033"
+    },
+    "T-034": {
+      "version": "1",
+      "parent_task": "K5.3.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "沒有起始年的扣分"
+      ],
+      "allowed_scope": [
+        "沒有服務起始年時，年資比照未滿 1 年扣分；有起始年用實際年資"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-034.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "月嫂資料有服務起始年欄，且已知可能空白",
+          "kind": "observation",
+          "ref": "月嫂資料有服務起始年欄，且已知可能空白",
+          "observable": true,
+          "verify": "DoR 原文所述事實（資料表／欄位／畫面）；程式不自動驗證，需外部確認"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-035": {
+      "version": "1",
+      "parent_task": "K5.3.3",
+      "owner": "Cursor worker pool",
+      "features": [
+        "沒有服務小時數記 0"
+      ],
+      "allowed_scope": [
+        "沒有服務小時數時該項為 0，不因此再扣另一筆"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-035.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "已指定這一項讀哪個欄位。",
+          "kind": "observation",
+          "ref": "已指定這一項讀哪個欄位。",
+          "observable": true,
+          "verify": "DoR 原文；本票已列待討論，不派工"
+        }
+      ],
+      "upstream": {},
+      "hold": {
+        "code": "DISCUSSION",
+        "question": "「服務小時數」讀月嫂資料的哪個欄位？(a) 請指名欄位；(b) 先標「上游未定義」並暫停這張票",
+        "why": "AC 寫「沒有服務小時數時該項為 0」，DoR 寫「已指定這一項讀哪個欄位」，票內與 SRS 7 都沒有欄位名，範圍填不出來。"
+      }
+    },
+    "T-036": {
+      "version": "1",
+      "parent_task": "K5.3.4",
+      "owner": "Cursor worker pool",
+      "features": [
+        "解約率沒有歸因"
+      ],
+      "allowed_scope": [
+        "解約率沒有「服務者緣故」歸因時填 0 並標缺項，不當成超過 10% 扣分"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-036.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "合約資料沒有標準歸因欄這件事已確認（非可觀察（確認型條件））",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {}
+    },
+    "T-037": {
+      "version": "1",
+      "parent_task": "K5.4.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "排除配合度"
+      ],
+      "allowed_scope": [
+        "淨和排除配合度的加分或扣分；定義檔仍保留配合度規則"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-037.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "定義檔能辨認配合度這一項",
+          "kind": "observation",
+          "ref": "定義檔能辨認配合度這一項",
+          "observable": true,
+          "verify": "DoR 原文所述事實（資料表／欄位／畫面）；程式不自動驗證，需外部確認"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-038": {
+      "version": "1",
+      "parent_task": "K5.4.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "排除科系"
+      ],
+      "allowed_scope": [
+        "淨和排除科系金額；科系文字留在入職門檻"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-038.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-030 已交付",
+          "kind": "ticket",
+          "ref": "T-030",
+          "observable": true,
+          "verify": "上游 T-030 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "T-030 已排除整個入職門檻。",
+          "kind": "observation",
+          "ref": "T-030 已排除整個入職門檻。",
+          "observable": true,
+          "verify": "DoR 原文；本票已列待討論，不派工"
+        }
+      ],
+      "upstream": {
+        "T-030": {
+          "artifact": "上游 T-030 已交付：定義檔仍保留該區段，標記不計入。",
+          "artifact_path": "sim48/T-030.txt",
+          "evidence": "dispatch_state/evidence/T-030.json"
+        }
+      },
+      "hold": {
+        "code": "DISCUSSION",
+        "question": "T-038 怎麼處理？(a) 保留獨立，T-038 只驗科系金額；(b) 併入 T-030（需要 Task K5.4.2 併入 K5.1.2）；(c) 刪除重複部分，保留 T-030",
+        "why": "AC「淨和不含科系金額」與 T-030 的 AC「入職門檻的證照類別與科系文字不產生金額」重疊，T-029 的「沒有第三類金額」也涵蓋它。SRS 10 另有獨立的「科系不計入報價」一列。要不要合併要改 Task（K5.4.2 併入 K5.1.2），屬判斷。"
+      }
+    },
+    "T-039": {
+      "version": "1",
+      "parent_task": "K6.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "放上更新表單資料按鈕"
+      ],
+      "allowed_scope": [
+        "在儀表板 run.html 放「更新表單資料」按鈕，位於「預覽可媒合產媽」左側，手動點擊觸發，無排程控制"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-039.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "執行媒合頁已有「預覽可媒合產媽」按鈕",
+          "kind": "observation",
+          "ref": "執行媒合頁已有「預覽可媒合產媽」按鈕",
+          "observable": true,
+          "verify": "DoR 原文所述事實（資料表／欄位／畫面）；程式不自動驗證，需外部確認"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-040": {
+      "version": "1",
+      "parent_task": "K6.1.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "後台執行 run.bat"
+      ],
+      "allowed_scope": [
+        "點擊後後台以完整路徑執行 run.bat 重新爬取，不改 bat 路徑，可看到成功或失敗結束碼"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-040.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "該路徑的 run.bat 存在，且 .env 與 config.yaml 已備好",
+          "kind": "file",
+          "ref": "run.bat",
+          "observable": true,
+          "verify": "檔案存在於工作區（派工前由程式檢查）"
+        }
+      ],
+      "upstream": {}
+    },
+    "T-041": {
+      "version": "1",
+      "parent_task": "K6.2.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "成功後重算個人加減價"
+      ],
+      "allowed_scope": [
+        "結束碼成功才重算月嫂個人加減價；失敗時淨和與缺項維持跑前值"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-041.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-040 已交付（DoR：T-040 能回傳結束碼；T-044 已把這次匯出寫進 input）",
+          "kind": "ticket",
+          "ref": "T-040",
+          "observable": true,
+          "verify": "上游 T-040 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "上游 T-044 已交付（DoR：T-040 能回傳結束碼；T-044 已把這次匯出寫進 input）",
+          "kind": "ticket",
+          "ref": "T-044",
+          "observable": true,
+          "verify": "上游 T-044 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-040": {
+          "artifact": "上游 T-040 已交付：看得到結束碼是成功或失敗。",
+          "artifact_path": "sim48/T-040.txt",
+          "evidence": "dispatch_state/evidence/T-040.json"
+        },
+        "T-044": {
+          "artifact": "上游 T-044 已交付：沒有點按鈕時，這支爬蟲不改 input。不重灌區域最低價與服務附加費。",
+          "artifact_path": "sim48/T-044.txt",
+          "evidence": "dispatch_state/evidence/T-044.json"
+        }
+      }
+    },
+    "T-042": {
+      "version": "1",
+      "parent_task": "K6.2.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "不重灌固定表、不清勾選"
+      ],
+      "allowed_scope": [
+        "爬蟲跑完後，區域最低價、服務附加費價目、案件勾選與跑前相同，只允許個人加減價改變"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-042.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-041 已交付",
+          "kind": "ticket",
+          "ref": "T-041",
+          "observable": true,
+          "verify": "上游 T-041 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "T-041 的重算範圍已限定在個人表。",
+          "kind": "observation",
+          "ref": "T-041 的重算範圍已限定在個人表。",
+          "observable": true,
+          "verify": "DoR 原文；本票已列待討論，不派工"
+        }
+      ],
+      "upstream": {
+        "T-041": {
+          "artifact": "上游 T-041 已交付：失敗時淨和與缺項維持跑前的值。",
+          "artifact_path": "sim48/T-041.txt",
+          "evidence": "dispatch_state/evidence/T-041.json"
+        }
+      },
+      "hold": {
+        "code": "DISCUSSION",
+        "question": "T-042 怎麼處理？(a) 併入 T-041（K6.2.2 併入 K6.2.1）；(b) 併入 T-044；(c) 保留獨立，並指定它的交付物（例如一組自動化驗證）",
+        "why": "AC 是「不變」驗證條件，沒有自己的交付物。同一件事也出現在 T-010A（不覆蓋固定表）與 T-044 的 DoD（不重灌底價與附加費）。T-041、T-042 追溯到 SRS 8 同一列。但 T-042 的 Task 是 K6.2.2，與 K6.2.1 不同，合併要改 Task，屬判斷。"
+      }
+    },
+    "T-043": {
+      "version": "1",
+      "parent_task": "K6.1.3",
+      "owner": "Cursor worker pool",
+      "features": [
+        "擋住連點"
+      ],
+      "allowed_scope": [
+        "本輪未結束時再點「更新表單資料」不啟動第二輪；本輪結束後按鈕才可再按"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-043.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-040 已交付（DoR：T-040 已能啟動一輪）",
+          "kind": "ticket",
+          "ref": "T-040",
+          "observable": true,
+          "verify": "上游 T-040 的 artifact 與 evidence（meta.upstream）"
+        }
+      ],
+      "upstream": {
+        "T-040": {
+          "artifact": "上游 T-040 已交付：看得到結束碼是成功或失敗。",
+          "artifact_path": "sim48/T-040.txt",
+          "evidence": "dispatch_state/evidence/T-040.json"
+        }
+      }
+    },
+    "T-044": {
+      "version": "1",
+      "parent_task": "K6.1.4",
+      "owner": "Cursor worker pool",
+      "features": [
+        "重爬更新 input 資料"
+      ],
+      "allowed_scope": [
+        "點擊且這輪成功後，input 換成重爬結果；沒點按鈕不改 input，不重灌底價與服務附加費"
+      ],
+      "excluded_scope": [
+        "上游未定義"
+      ],
+      "allowed_paths": [
+        "sim48/T-044.txt"
+      ],
+      "dor_conditions": [
+        {
+          "text": "上游 T-040 已交付（DoR：已指定 input 資料夾；T-040 的 bat 會把匯出檔寫進該處）",
+          "kind": "ticket",
+          "ref": "T-040",
+          "observable": true,
+          "verify": "上游 T-040 的 artifact 與 evidence（meta.upstream）"
+        },
+        {
+          "text": "非可觀察（「已指定 input 資料夾」非產出）",
+          "kind": "knowledge",
+          "ref": "",
+          "observable": false,
+          "verify": ""
+        }
+      ],
+      "upstream": {
+        "T-040": {
+          "artifact": "上游 T-040 已交付：看得到結束碼是成功或失敗。",
+          "artifact_path": "sim48/T-040.txt",
+          "evidence": "dispatch_state/evidence/T-040.json"
+        }
+      }
+    }
+  }
+}

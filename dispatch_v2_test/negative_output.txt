@@ -1,0 +1,66 @@
+PASS  基準：48 票、refused=0、結束碼 0
+PASS  缺允許範圍(空陣列) → T-006 REFUSED [L01]
+PASS  缺排除範圍(空陣列) → T-006 REFUSED [L01]
+PASS  排除範圍只有空字串 → T-006 REFUSED [L01]
+PASS  缺排除範圍欄位 → T-006 REFUSED [L01]
+PASS  允許範圍是占位值 TBD → T-006 REFUSED [L01]
+PASS  允許範圍寫上游未定義 → T-006 REFUSED [L01]
+PASS  features 有 2 個 → T-006 REFUSED [L04]
+PASS  features 空 → T-006 REFUSED [L04]
+PASS  兩個父 Task(字串) → T-006 REFUSED [L06]
+PASS  兩個父 Task(陣列) → T-006 REFUSED [L06]
+PASS  父 Task 與 tickets.md 區段不符 → T-006 REFUSED [L06]
+PASS  父 Task 格式不合法 → T-006 REFUSED [L06]
+PASS  兩個 Owner → T-006 REFUSED [L06]
+PASS  Owner 是陣列 → T-006 REFUSED [L06]
+PASS  缺 Owner → T-006 REFUSED [L01]
+PASS  缺 version → T-006 REFUSED [L01]
+PASS  meta 沒有這張票 → T-006 REFUSED [L01]
+PASS  缺 DoD → T-006 REFUSED [L01]
+PASS  缺 DoR → T-006 REFUSED [L01]
+PASS  狀態值不合法 → T-006 REFUSED [L10]
+PASS  前置票號不存在 → T-008 REFUSED [G01]
+PASS  前置迴圈 T-001↔T-002 → T-001 REFUSED [G02]
+PASS  自我依賴 → T-008 REFUSED [G03]
+PASS  票號重複 → T-006 REFUSED [G04]
+PASS  小寫後綴票號 T-010a → T-010a REFUSED [G05]
+PASS  前置括號沒有有效票號 → T-008 REFUSED [G06]
+PASS  meta 上游多出 tickets.md 沒有的 → T-006 REFUSED [L11]
+PASS  上游缺證據來源 → T-008 REFUSED [L02]
+PASS  上游缺產物 → T-008 REFUSED [L02]
+PASS  前置條件標非可觀察 → HELD H02 → T-006 HELD [H02]
+PASS  可觀察條件缺驗證來源 verify → T-006 REFUSED [L09]
+PASS  知識型條件不可標可觀察 → T-006 REFUSED [L09]
+PASS  票型條件指向不在前置的票 → T-008 REFUSED [L09]
+PASS  缺 dor_conditions (F-0.5) → T-006 REFUSED [L13]
+PASS  hold 沒寫問題 → T-012 REFUSED [L01]
+PASS  待討論票 → HELD H01 → T-012 HELD [H01]
+PASS  allowed_paths 含 .. → T-006 REFUSED [L03]
+PASS  allowed_paths 絕對路徑 → T-006 REFUSED [L03]
+PASS  允許與排除路徑重疊 → T-006 REFUSED [L12]
+PASS  upstream 不是物件 → T-008 REFUSED [L08]
+PASS  dor_conditions 元素格式錯 → T-006 REFUSED [L09]
+PASS  features 給字串 → 仍 READY，但有 W07 警告
+PASS  meta 未知欄位 → 警告 W08，不擋
+PASS  啟發式降級：T-029/T-031/T-033A（標題含連接詞）仍 READY 或僅被 H 碼擋，沒有 L05
+PASS  meta 截斷(損毀) → FATAL E03、結束碼 2
+PASS  meta 損毀時 -Convert 拒絕覆寫(E03)且檔案不變
+PASS  meta 損毀時 -DryRun 也 E03，tickets.md 不變
+PASS  meta 最上層是陣列 → E03
+PASS  meta 是空檔 → E03
+PASS  找不到 tickets.md → FATAL E02
+PASS  tickets.md 是空的 → E02
+PASS  找不到設定檔 → FATAL E01
+PASS  設定檔損毀 → E01
+PASS  capacity=0 → E04
+PASS  worker id 重複 → E04
+PASS  -Accept 沒有待驗收嘗試 → E06（不是堆疊）
+PASS  -Accept 不存在的票 → E06
+PASS  -Only 拼錯/拆分前的票號會警告
+PASS  -Lint -Strict 有 HELD → 結束碼 1
+PASS  殘留暫存檔被清掉
+PASS  損毀的嘗試紀錄被隔離(.corrupt)並警告 W15
+PASS  在這些殘留下仍正常派工並交付 T-001
+PASS  寫入後 tickets.md 仍是 48 張票（無截斷）
+PASS  寫入前備份存在
+negative: 65 passed, 0 failed

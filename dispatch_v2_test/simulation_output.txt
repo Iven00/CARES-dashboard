@@ -1,0 +1,126 @@
+######## RUN A：功能模擬（9 張，auto_deliver=true）
+--- lint only
+PASS    T-S01 warn: W09
+PASS    T-S02 warn: W09
+PASS    T-S03 warn: W09
+PASS    T-S04 warn: W09
+REFUSED T-S05 [L04]: L04 單一功能：meta 宣告 3 個功能（按鈕／呼叫爬蟲／更新資料），應拆票
+REFUSED T-S06 [L01]: L01 缺允許範圍（allowed_scope 不可空）
+REFUSED T-S07 [G02]: G02 循環依賴 T-S07->T-S08->T-S07
+REFUSED T-S08 [G02]: G02 循環依賴 T-S07->T-S08->T-S07
+PASS    T-S09 warn: W09
+LINT total=9 pass=5 (其中前置被擋 0) held=0 refused=4
+--- dry-run
+2026-12-08 14:03:41 DRYRUN would dispatch T-S01 as ATT-20261208-140341-T-S01-1 : /workspace/cares-b77/pwsh/pwsh -NoProfile -File /workspace/cares-dispatch-new/test/stub_worker.ps1 --workspace /workspace/cares-sim/A/ws "<prompt 590 chars>"
+2026-12-08 14:03:41 WAIT T-S02: 前置未交付 T-S01
+2026-12-08 14:03:41 DRYRUN would dispatch T-S03 as ATT-20261208-140341-T-S03-1 : /workspace/cares-b77/pwsh/pwsh -NoProfile -File /workspace/cares-dispatch-new/test/stub_worker.ps1 --workspace /workspace/cares-sim/A/ws "<prompt 589 chars>"
+2026-12-08 14:03:41 WAIT T-S04: 前置未交付 T-S03
+2026-12-08 14:03:41 REFUSED T-S05 [L04]: L04 單一功能：meta 宣告 3 個功能（按鈕／呼叫爬蟲／更新資料），應拆票
+2026-12-08 14:03:41 REFUSED T-S06 [L01]: L01 缺允許範圍（allowed_scope 不可空）
+2026-12-08 14:03:41 REFUSED T-S07 [G02]: G02 循環依賴 T-S07->T-S08->T-S07
+2026-12-08 14:03:41 REFUSED T-S08 [G02]: G02 循環依賴 T-S07->T-S08->T-S07
+2026-12-08 14:03:41 DRYRUN would dispatch T-S09 as ATT-20261208-140341-T-S09-1 : /workspace/cares-b77/pwsh/pwsh -NoProfile -File /workspace/cares-dispatch-new/test/stub_worker.ps1 --workspace /workspace/cares-sim/A/ws "<prompt 601 chars>"
+--- tickets.md unchanged by dry-run?
+dry-run 沒有改動 tickets.md、沒有建立 dispatch_state: config.json ticket_meta.json tickets.md ws 
+--- real tick loop with stub (STUB_FAIL=T-S03)
+2026-12-08 14:03:41 RESERVE T-S01 slot W1(比對遠端服務標籤來源) ATT-20261208-140341-T-S01-1
+2026-12-08 14:03:42 STATUS T-S01 未開始 -> 執行中 (開始時間 2026-12-08 14:03:42, ATT-20261208-140341-T-S01-1, slot W1)
+2026-12-08 14:03:42 WAIT T-S02: 前置未交付 T-S01
+2026-12-08 14:03:42 RESERVE T-S03 slot W2(抽樣需求單服務項目) ATT-20261208-140342-T-S03-1
+2026-12-08 14:03:43 STATUS T-S03 未開始 -> 執行中 (開始時間 2026-12-08 14:03:42, ATT-20261208-140342-T-S03-1, slot W2)
+2026-12-08 14:03:43 WAIT T-S04: 前置未交付 T-S03
+2026-12-08 14:03:43 REFUSED T-S05 [L04]: L04 單一功能：meta 宣告 3 個功能（按鈕／呼叫爬蟲／更新資料），應拆票
+2026-12-08 14:03:43 REFUSED T-S06 [L01]: L01 缺允許範圍（allowed_scope 不可空）
+2026-12-08 14:03:43 REFUSED T-S07 [G02]: G02 循環依賴 T-S07->T-S08->T-S07
+2026-12-08 14:03:43 REFUSED T-S08 [G02]: G02 循環依賴 T-S07->T-S08->T-S07
+2026-12-08 14:03:43 BLOCKED T-S09: P5 範圍 sim/a.txt 與執行中的 T-S01(sim/a.txt) 互斥
+2026-12-08 14:03:44 BLOCKED T-S09: P5 範圍 sim/a.txt 與執行中的 T-S01(sim/a.txt) 互斥
+2026-12-08 14:03:45 STATUS T-S01 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:03:45 RESERVE T-S02 slot W1(比對遠端服務標籤來源) ATT-20261208-140345-T-S02-1
+2026-12-08 14:03:46 STATUS T-S02 未開始 -> 執行中 (開始時間 2026-12-08 14:03:45, ATT-20261208-140345-T-S02-1, slot W1)
+2026-12-08 14:03:46 RESERVE T-S09 slot W3(讀需求單服務項目欄) ATT-20261208-140346-T-S09-1
+2026-12-08 14:03:46 STATUS T-S09 未開始 -> 執行中 (開始時間 2026-12-08 14:03:46, ATT-20261208-140346-T-S09-1, slot W3)
+2026-12-08 14:03:47 STATUS T-S03 執行中 -> 錯誤 (結束碼 1; ATT-20261208-140342-T-S03-1)；下游維持阻塞
+2026-12-08 14:03:49 STATUS T-S02 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:03:49 STATUS T-S09 執行中 -> 已交付 (結束碼 0 + 證據通過；auto_deliver_on_evidence)
+2026-12-08 14:03:50 IDLE 無執行中、無可派 (剩 5 張未開始，待驗收 0)
+--- final statuses
+### T-S01 讀取模擬資料
+- 狀態：已交付
+- 嘗試：ATT-20261208-140341-T-S01-1
+- 開始時間：2026-12-08 14:03
+- 結束時間：2026-12-08 14:03
+### (T-S01) T-S02 依賴 S01 的步驟
+- 狀態：已交付
+- 嘗試：ATT-20261208-140345-T-S02-1
+- 開始時間：2026-12-08 14:03
+- 結束時間：2026-12-08 14:03
+### T-S03 會失敗的票
+- 狀態：錯誤
+- 嘗試：ATT-20261208-140342-T-S03-1
+- 開始時間：2026-12-08 14:03
+- 結束時間：2026-12-08 14:03
+### (T-S03) T-S04 依賴失敗票的步驟
+- 狀態：未開始
+### T-S05 放按鈕與呼叫爬蟲並更新資料
+- 狀態：未開始
+### T-S06 缺範圍欄位的票
+- 狀態：未開始
+### (T-S08) T-S07 循環依賴甲
+- 狀態：未開始
+### (T-S07) T-S08 循環依賴乙
+- 狀態：未開始
+### T-S09 與 S01 同檔的票（互斥）
+- 狀態：已交付
+- 嘗試：ATT-20261208-140346-T-S09-1
+- 開始時間：2026-12-08 14:03
+- 結束時間：2026-12-08 14:03
+
+######## RUN B：容量 5（7 張獨立票，auto_deliver=false）
+2026-12-08 14:03:51 RESERVE T-B1 slot W1(比對遠端服務標籤來源) ATT-20261208-140351-T-B1-1
+2026-12-08 14:03:51 STATUS T-B1 未開始 -> 執行中 (開始時間 2026-12-08 14:03:51, ATT-20261208-140351-T-B1-1, slot W1)
+2026-12-08 14:03:51 RESERVE T-B2 slot W2(抽樣需求單服務項目) ATT-20261208-140351-T-B2-1
+2026-12-08 14:03:52 STATUS T-B2 未開始 -> 執行中 (開始時間 2026-12-08 14:03:52, ATT-20261208-140351-T-B2-1, slot W2)
+2026-12-08 14:03:52 RESERVE T-B3 slot W3(讀需求單服務項目欄) ATT-20261208-140352-T-B3-1
+2026-12-08 14:03:53 STATUS T-B3 未開始 -> 執行中 (開始時間 2026-12-08 14:03:52, ATT-20261208-140352-T-B3-1, slot W3)
+2026-12-08 14:03:53 RESERVE T-B4 slot W4(二進位抽服務項目) ATT-20261208-140353-T-B4-1
+2026-12-08 14:03:53 STATUS T-B4 未開始 -> 執行中 (開始時間 2026-12-08 14:03:53, ATT-20261208-140353-T-B4-1, slot W4)
+2026-12-08 14:03:53 RESERVE T-B5 slot W5(找姓名下服務項目摘要) ATT-20261208-140353-T-B5-1
+2026-12-08 14:03:54 STATUS T-B5 未開始 -> 執行中 (開始時間 2026-12-08 14:03:54, ATT-20261208-140353-T-B5-1, slot W5)
+2026-12-08 14:03:54 WAIT T-B6: 容量已滿 (5)
+2026-12-08 14:03:54 WAIT T-B7: 容量已滿 (5)
+2026-12-08 14:03:59 RETURNED T-B1 ATT-20261208-140351-T-B1-1: 結束碼 0、證據通過；待獨立審查後執行 -Accept T-B1（ACK 不等於 DONE）
+2026-12-08 14:03:59 RESERVE T-B6 slot W1(比對遠端服務標籤來源) ATT-20261208-140359-T-B6-1
+2026-12-08 14:04:00 STATUS T-B6 未開始 -> 執行中 (開始時間 2026-12-08 14:04:00, ATT-20261208-140359-T-B6-1, slot W1)
+2026-12-08 14:04:01 RETURNED T-B2 ATT-20261208-140351-T-B2-1: 結束碼 0、證據通過；待獨立審查後執行 -Accept T-B2（ACK 不等於 DONE）
+2026-12-08 14:04:01 RETURNED T-B3 ATT-20261208-140352-T-B3-1: 結束碼 0、證據通過；待獨立審查後執行 -Accept T-B3（ACK 不等於 DONE）
+2026-12-08 14:04:01 RESERVE T-B7 slot W2(抽樣需求單服務項目) ATT-20261208-140401-T-B7-1
+2026-12-08 14:04:02 STATUS T-B7 未開始 -> 執行中 (開始時間 2026-12-08 14:04:01, ATT-20261208-140401-T-B7-1, slot W2)
+2026-12-08 14:04:03 RETURNED T-B4 ATT-20261208-140353-T-B4-1: 結束碼 0、證據通過；待獨立審查後執行 -Accept T-B4（ACK 不等於 DONE）
+2026-12-08 14:04:03 RETURNED T-B5 ATT-20261208-140353-T-B5-1: 結束碼 0、證據通過；待獨立審查後執行 -Accept T-B5（ACK 不等於 DONE）
+2026-12-08 14:04:09 RETURNED T-B6 ATT-20261208-140359-T-B6-1: 結束碼 0、證據通過；待獨立審查後執行 -Accept T-B6（ACK 不等於 DONE）
+2026-12-08 14:04:10 RETURNED T-B7 ATT-20261208-140401-T-B7-1: 結束碼 0、證據通過；待獨立審查後執行 -Accept T-B7（ACK 不等於 DONE）
+2026-12-08 14:04:10 IDLE 無執行中、無可派 (剩 0 張未開始，待驗收 7)
+--- accept T-B1
+2026-12-08 14:04:11 STATUS T-B1 執行中 -> 已交付 (人工 -Accept)
+### T-B1 容量測試1
+- 狀態：已交付
+- 開始時間：2026-12-08 14:03
+### T-B2 容量測試2
+- 狀態：執行中
+- 開始時間：2026-12-08 14:03
+### T-B3 容量測試3
+- 狀態：執行中
+- 開始時間：2026-12-08 14:03
+### T-B4 容量測試4
+- 狀態：執行中
+- 開始時間：2026-12-08 14:03
+### T-B5 容量測試5
+- 狀態：執行中
+- 開始時間：2026-12-08 14:03
+### T-B6 容量測試6
+- 狀態：執行中
+- 開始時間：2026-12-08 14:04
+### T-B7 容量測試7
+- 狀態：執行中
+- 開始時間：2026-12-08 14:04

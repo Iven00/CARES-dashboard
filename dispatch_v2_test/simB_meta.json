@@ -1,0 +1,110 @@
+{
+  "schema": "F-0.4",
+  "tickets": {
+    "T-B1": {
+      "version": "1",
+      "parent_task": "K8.1.1",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "simB/f1.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-B2": {
+      "version": "1",
+      "parent_task": "K8.1.2",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "simB/f2.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-B3": {
+      "version": "1",
+      "parent_task": "K8.1.3",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "simB/f3.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-B4": {
+      "version": "1",
+      "parent_task": "K8.1.4",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "simB/f4.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-B5": {
+      "version": "1",
+      "parent_task": "K8.1.5",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "simB/f5.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-B6": {
+      "version": "1",
+      "parent_task": "K8.1.6",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "simB/f6.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    },
+    "T-B7": {
+      "version": "1",
+      "parent_task": "K8.1.7",
+      "owner": "Cursor worker pool",
+      "features": [
+        "x"
+      ],
+      "allowed_scope": [
+        "simB/f7.txt"
+      ],
+      "excluded_scope": [
+        "其他票的檔案"
+      ],
+      "upstream": {}
+    }
+  }
+}
