@@ -473,9 +473,11 @@
 - AC：儀表板 `run.html` 上，按鈕文字是「更新表單資料」，位於「預覽可媒合產媽」左側。這是手動觸發：使用者點擊按鈕才執行，不是自動，也不是排程。
 - DOD：頁面上沒有把這次爬蟲排進排程的控制。
 - DOR：執行媒合頁已有「預覽可媒合產媽」按鈕。
-- 狀態：執行中
+- 狀態：已交付
 - 開始時間：2026-12-08 18:34
+- 完成時間：2026-12-08 18:34
 - 備註：先前的執行中是批次標記，實際沒有開始做，已改回未開始
+- 交付說明：System1模組/admin/static/pages/run.html：在「預覽可媒合產媽」左邊加「更新表單資料」按鈕（btnRefreshForms），只有點擊才呼叫 POST /api/system1/quote/refresh-forms，沒有排程控制；這一輪沒回來前按鈕停用。實際執行 run.bat 是 T-040，box 上沒有該路徑，API 會回 503「找不到 run.bat」。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：按鈕文字「更新表單資料」、位置在預覽按鈕左邊同一列，頁面沒有「排程」字樣。註：參考資料夾裡的 run.html 原型本來就有這顆按鈕，這次是改真正的 admin 頁。
 
 ## E6 / S6.1 / K6.1.2
 
@@ -485,6 +487,7 @@
 - DOD：看得到結束碼是成功或失敗。
 - DOR：該路徑的 run.bat 存在，且 .env 與 config.yaml 已備好。
 - 狀態：未開始
+- 備註：無法執行：需要 Windows 上的 c:\CODEs\YESMA.CARES-ScraperForForm\run.bat 與它的 .env、config.yaml（DOR），box 是 Linux、沒有這個路徑也不能碰你的電腦。後台呼叫碼已寫在 mod_quote/api.py refresh_forms()（完整路徑、cmd.exe /c、回結束碼、409 擋連點），但沒有真的跑過，所以不算交付。
 
 ## E6 / S6.1 / K6.1.3
 
@@ -494,6 +497,7 @@
 - DOD：本輪結束（成功或失敗）後，按鈕才可再按。
 - DOR：T-040 已能啟動一輪。
 - 狀態：未開始
+- 備註：無法執行：上游 T-040 沒辦法在 box 執行（需要 Windows 上的 run.bat 與 .env、config.yaml），依相依規則不能開工。
 
 ## E6 / S6.1 / K6.1.4
 
@@ -503,6 +507,7 @@
 - DOD：沒有點按鈕時，這支爬蟲不改 input。不重灌區域最低價與服務附加費。
 - DOR：已指定 input 資料夾；T-040 的 bat 會把匯出檔寫進該處。
 - 狀態：未開始
+- 備註：無法執行：上游 T-040 沒辦法在 box 執行（需要 Windows 上的 run.bat 與 .env、config.yaml），依相依規則不能開工。
 
 ## E6 / S6.2 / K6.2.1
 
@@ -512,6 +517,7 @@
 - DOD：失敗時淨和與缺項維持跑前的值。
 - DOR：T-040 能回傳結束碼；T-044 已把這次匯出寫進 input。
 - 狀態：未開始
+- 備註：無法執行：上游 T-040 沒辦法在 box 執行（需要 Windows 上的 run.bat 與 .env、config.yaml），依相依規則不能開工。
 
 ## E6 / S6.2 / K6.2.2
 
@@ -523,3 +529,5 @@
 - 狀態：未開始
 
 Ticket 總數：44。E1 有 3、E2 有 9、E3 有 7、E4 有 9、E5 有 10、E6 有 6。
+- 備註：無法執行：上游 T-040 沒辦法在 box 執行（需要 Windows 上的 run.bat 與 .env、config.yaml），依相依規則不能開工。
+
