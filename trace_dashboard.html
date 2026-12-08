@@ -59,23 +59,36 @@
   .seg.doing { background: var(--river); }
   .seg.done { background: var(--seal); }
   .seg.error { background: #B42318; }
-  .light { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; vertical-align: middle; margin-inline-end: 0.35rem; background: var(--wait); flex: none; }
-  .light.l-run { background: #F59E0B; box-shadow: 0 0 0 0 rgba(245,158,11,0.7); }
-  .light.l-done { background: #2F7D4A; }
-  .light.l-fail { background: #B42318; }
-  .light.l-wait { background: #8B938E; }
-  #cols button .light { width: 0.6rem; height: 0.6rem; margin-inline-end: 0.3rem; }
-  #verify { padding: 0 0 0.5rem; }
+  /* 執行中燈：只加在狀態為執行中的工單卡左側，以及驗證任務列 */
+  #cols button.run-lamp { padding-inline-start: 1.15rem; }
+  #cols button.run-lamp::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.38rem;
+    top: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #F59E0B;
+  }
+  #verify { padding: 0.6rem 1.5rem 0.2rem; }
   #verify ul { list-style: none; margin: 0; padding: 0; }
-  #verify li { display: flex; align-items: center; gap: 0.2rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rule); }
-  #verify .vstate { font-weight: 700; margin-inline: 0.4rem; }
+  #verify li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rule); }
+  #verify .vlight { flex: none; display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #8B938E; }
+  #verify .vlight.l-run { background: #F59E0B; }
+  #verify .vlight.l-done { background: #2F7D4A; }
+  #verify .vlight.l-fail { background: #B42318; }
+  #verify .vstate { font-weight: 700; }
   #verify .vstate.l-run { color: #B45309; }
   #verify .vstate.l-done { color: #1A4A2C; }
   #verify .vstate.l-fail { color: #B42318; }
   #verify .vtime { color: #4E5854; font-size: 0.9rem; }
   @media (prefers-reduced-motion: no-preference) {
-    .light.l-run { animation: light-pulse 1.1s ease-in-out infinite; }
-    @keyframes light-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.75); opacity: 1; } 50% { box-shadow: 0 0 0 0.45rem rgba(245,158,11,0); opacity: 0.55; } }
+    #cols button.run-lamp::before, #verify .vlight.l-run { animation: light-pulse 1.1s ease-in-out infinite; }
+    @keyframes light-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.75); opacity: 1; } 50% { box-shadow: 0 0 0 0.4rem rgba(245,158,11,0); opacity: 0.55; } }
+  }
+  @media (max-width: 52rem) {
+    #verify { padding-left: 1rem; padding-right: 1rem; }
   }
   .legend { display: flex; flex-wrap: wrap; gap: 0.8rem; padding: 0; margin: 0.3rem 0 0; list-style: none; }
   .legend li { display: flex; align-items: center; gap: 0.35rem; }
@@ -179,12 +192,12 @@
   <p>上面是圖，下面是說明。執行中的工單會把從北極星到最底層的那一條鏈點亮；點另一張執行中的工單就換一條鏈。點工單會到對應的規格條款。</p>
   <p id="running-note">無執行中</p>
 </header>
+<section id="verify" aria-labelledby="verify-title">
+  <h2 id="verify-title">驗證任務</h2>
+  <p id="verify-note">無驗證任務</p>
+  <ul id="verify-list"></ul>
+</section>
 <main>
-  <section id="verify" aria-labelledby="verify-title">
-    <h2 id="verify-title">驗證任務</h2>
-    <p id="verify-note">無驗證任務</p>
-    <ul id="verify-list"></ul>
-  </section>
   <section aria-labelledby="chart-title">
     <h2 id="chart-title">圖</h2>
     <div class="chart-row">
@@ -321,10 +334,6 @@ COLS.forEach(([key, name]) => {
     btn.append(name);
     btn.setAttribute("aria-pressed", "false");
     if (n.kind === "ticket") {
-      const lamp = document.createElement("span");
-      lamp.className = "light l-wait";
-      lamp.setAttribute("aria-hidden", "true");
-      btn.prepend(lamp);
       const state = document.createElement("span");
       state.className = "visually-hidden";
       state.textContent = "，" + n.status;
@@ -426,11 +435,11 @@ function jump(ids) {
   first.scrollIntoView({ block: "start" });
   first.focus({ preventScroll: true });
 }
-function lightOf(status) {
-  if (status === "執行中" || status === "進行中") return "l-run";
-  if (status === "已交付" || status === "完成") return "l-done";
-  if (status === "錯誤" || status === "失敗") return "l-fail";
-  return "l-wait";
+function runLightOf(state) {
+  if (state === "執行中" || state === "進行中") return "l-run";
+  if (state === "完成" || state === "已交付") return "l-done";
+  if (state === "失敗" || state === "錯誤") return "l-fail";
+  return "";
 }
 function renderVerify(list) {
   const ul = document.getElementById("verify-list");
@@ -442,12 +451,12 @@ function renderVerify(list) {
   list.forEach((t) => {
     const li = document.createElement("li");
     const lamp = document.createElement("span");
-    lamp.className = "light " + lightOf(t.state);
+    lamp.className = ("vlight " + runLightOf(t.state)).trim();
     lamp.setAttribute("aria-hidden", "true");
     const nm = document.createElement("span");
     nm.textContent = t.name;
     const st = document.createElement("span");
-    st.className = "vstate " + lightOf(t.state);
+    st.className = ("vstate " + runLightOf(t.state)).trim();
     st.textContent = t.state;
     const tm = document.createElement("span");
     tm.className = "vtime";
@@ -457,13 +466,6 @@ function renderVerify(list) {
   });
 }
 renderVerify(DATA.verifications || []);
-async function refreshVerify() {
-  try {
-    const res = await fetch("verification_tasks.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) return;
-    renderVerify((await res.json()).tasks || []);
-  } catch (e) {}
-}
 function paint() {
   const runs = runningTickets();
   if (!runs.some((n) => n.id === runningId)) runningId = runs.length ? runs[0].id : "";
@@ -473,10 +475,10 @@ function paint() {
     const id = li.dataset.id;
     const btn = li.querySelector("button");
     btn.classList.remove("st-todo", "st-doing", "st-done", "st-error", "is-dim", "is-sel");
+    const runNode = byId.get(id);
+    btn.classList.toggle("run-lamp", Boolean(runNode && runNode.kind === "ticket" && (runNode.status === "執行中" || runNode.status === "進行中")));
     btn.classList.add(toneOf(id, chain));
     const node = byId.get(id);
-    const lamp = btn.querySelector(".light");
-    if (lamp && node) lamp.className = "light " + lightOf(node.status);
     const runningTicket = node && node.kind === "ticket" && (node.status === "執行中" || node.status === "進行中");
     if (chain && !chain.has(id) && !runningTicket) btn.classList.add("is-dim");
     btn.classList.toggle("is-sel", id === selected);
@@ -616,7 +618,7 @@ chart();
 show(null);
 paint();
 const POLL_MS = 60000;
-const statusMap = { "未開始": "未開始", "待辦": "未開始", "執行中": "執行中", "進行中": "執行中", "完成": "已交付", "已交付": "已交付", "錯誤": "錯誤", "失敗": "錯誤" };
+const statusMap = { "未開始": "未開始", "待辦": "未開始", "執行中": "執行中", "進行中": "執行中", "完成": "已交付", "已交付": "已交付", "錯誤": "錯誤" };
 function parseTicketFile(text) {
   const found = new Map();
   text.split(/\n(?=### )/).forEach((block) => {
@@ -638,7 +640,13 @@ function parseTicketFile(text) {
   return found;
 }
 async function refreshTickets() {
-  const res = await fetch("tickets.md?t=" + Date.now(), { cache: "no-store" });
+  if (location.protocol === "file:") return;
+  let res;
+  try {
+    res = await fetch("tickets.md?t=" + Date.now(), { cache: "no-store" });
+  } catch (e) {
+    return;
+  }
   if (!res.ok) return;
   const live = parseTicketFile(await res.text());
   nodes.forEach((node) => {
@@ -663,9 +671,7 @@ async function refreshTickets() {
   chart();
 }
 refreshTickets();
-refreshVerify();
 setInterval(refreshTickets, POLL_MS);
-setInterval(refreshVerify, 15000);
 </script>
 </body>
 </html>
