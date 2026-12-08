@@ -37,6 +37,7 @@
 - 開始時間：2026-12-08 18:21
 - 完成時間：2026-12-08 18:23
 - 交付說明：mod_quote/lookup.py：服務時數正規化為 9H／24H／4H，4H 時 lookup_floor 回 floor_price=None 並附說明「4 小時不查底價：2026 年需求單無 4 小時需求，不是定義遺漏。」需求單時數欄實際只有 9、24（1,572 列）。驗證：pytest mod_quote/tests/test_e1_e2_tables.py 全部通過（test_T003_4h_no_floor）。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T003_def_4h_hides_floor_for_every_floor_key（依 quote_formula.json hours_4h，市場底價檔每組鍵帶 4、4H、4小時都回 None 並附原因）通過；test_T003_def_context_api_4h_returns_no_floor_with_reason（後台 context API 時數 4 回 floor_price=None、說明含原因）通過；畫面 mod_quote/tests/e2e_gap_rewrite_20261208.py 的 T003_ui_4h_floor_amount_not_shown_note_present（把這筆需求時數改成 4 送真後台，40 列姓名下底價都是「—」，說明含「2026 年需求單無 4 小時需求，不是定義遺漏」）通過。
 
 ## E2 SQLite / S2.1 / K2.1.1
 
@@ -61,6 +62,7 @@
 - 開始時間：2026-12-08 18:21
 - 完成時間：2026-12-08 18:23
 - 交付說明：主鍵：floor_prices(demand,scope,region,hours)、service_surcharges(demand,item,condition,scope)、case_surcharges(order_key)、caregiver_personal(caregiver_id,demand,scope)，寫入全用 ON CONFLICT DO UPDATE。月嫂表多帶 demand 一鍵，讓同一人當月嫂／育嬰師時不互蓋（T-031 要用）。驗證：pytest mod_quote/tests/test_e1_e2_tables.py 全部通過（test_T005：PRAGMA 主鍵相符、重灌後列數不變）。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T005_def_fixed_and_case_keys_identify_one_row（底價、價目、order_key 主鍵與定義檔鍵一致，同鍵再插入被擋）通過；test_T005_def_rewrite_same_key_updates_value（四表同鍵改值後列數不變、值已更新）通過；test_T005_def_caregiver_row_key_is_caregiver_plus_domestic_or_overseas 失敗：程式的月嫂個人表主鍵是 caregiver_id＋demand＋scope，比 AC 與 SRS 2.1「月嫂加國內或海外」多了服務類型，屬程式偏離，產品程式未改。
 
 ## E2 / S2.2 / K2.2.1
 
@@ -109,6 +111,7 @@
 - 開始時間：2026-12-08 18:21
 - 完成時間：2026-12-08 18:23
 - 交付說明：loaders.load_service_surcharges：每列存 demand、item、condition、scope（國內／海外）、amount（另存 hours），JSON 中 null 金額表示該範圍不提供，不入庫。驗證：pytest mod_quote/tests/test_e1_e2_tables.py 全部通過（test_T009：庫內列集合＝service_surcharges.json records 中有金額的列）。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T009_def_each_row_has_type_item_condition_scope_amount_from_price_list（逐列核對服務類型、項目、條件、國內或海外、金額都有值，且與 service_surcharges.json 的 surcharges 區段及 records 計價列一致）通過。
 
 ## E2 / S2.3 / K2.3.2
 
@@ -121,6 +124,7 @@
 - 開始時間：2026-12-08 18:23
 - 完成時間：2026-12-08 18:26
 - 交付說明：固定表重灌入口 loaders.reload_fixed_tables()；更新表單資料後的重算入口 personal.update_form_inputs() 只寫 caregiver_personal。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T010（呼叫 update_form_inputs 前後 floor_prices、service_surcharges、region_cities 完全相同）通過。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T010_def_form_update_replaces_personal_inputs_and_keeps_fixed_tables（用真實 input 匯出檔重算，改一位月嫂的起始年再跑，個人表跟著換；固定表與案件勾選完全不變）通過；test_T010_def_refresh_forms_endpoint_keeps_fixed_tables（更新表單資料 API 跑完固定表不變；box 沒有 run.bat，改用假的 run.bat 與假的結束碼 0）通過；test_T010_def_fixed_tables_have_separate_reload_entry 通過。
 
 ## E2 / S2.4 / K2.4.1
 
@@ -157,7 +161,8 @@
 - 開始時間：2026-12-08 18:33
 - 完成時間：2026-12-08 18:33
 - 備註：12:56 的執行中標記沒有實際工作，已重設
-- 交付說明：System1模組/admin/static/js/run.js：推薦結果姓名下加兩行，第一行服務類型「(月嫂)」，第二行 {區域最低價}/{服務附加費}（附加費是可點的按鈕）；資料來自新 API POST /api/system1/quote/context（mod_quote/api.py）。服務類型取自所選需求單的服務項目，原本姓名欄沒有畫服務類型，這次一起加。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：40 列的姓名下都是「(月嫂) 2650/0」，2650＝月嫂/國內/雲嘉南高屏/9H 底價。
+- 交付說明：System1模組/admin/static/js/run.js：推薦結果姓名下加兩行，第一行服務類型「(月嫂)」，第二行 {區域最低價}/{服務附加費}（附加費是可點的按鈕）；資料來自新 API POST /api/system1/quote/context（mod_quote/api.py）。服務類型取自所選需求單的服務項目，原本姓名欄沒有畫服務類型，這次一起加。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：畫面 mod_quote/tests/e2e_gap_rewrite_20261208.py 的 T013_ui_name_line_service_type_then_floor_slash_surcharge（空白資料庫重跑推薦，40 列姓名下第一行「(月嫂)」、第二行「2650/0」，2650 由 market_floor_prices.json 月嫂／國內／雲嘉南高屏／9H 讀出）通過。
 
 ## E3 / S3.1 / K3.1.2
 
@@ -170,6 +175,7 @@
 - 開始時間：2026-12-08 18:23
 - 完成時間：2026-12-08 18:26
 - 交付說明：lookup.lookup_floor(conn, demand, scope, region, hours) 四鍵查詢；查無列或 JSON 為 null 回 None（畫面顯示「—」）不回 0。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T014（海外美國 24H=7300、9H null→None、未知區域→None）通過。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T014_def_every_floor_record_found_by_its_four_keys（市場底價檔每一筆用四個鍵查回同值，null 回 None）通過；test_T014_def_context_api_uses_type_scope_region_hours_from_demand_form（國內每筆由需求單文字經 API 取出四鍵與底價）通過；test_T014_def_missing_row_is_none_not_zero_in_api 通過；畫面 T014_ui_missing_floor_shows_dash_not_zero（地區改成查無縣市，40 列底價顯示「—」不是 0，右側也不是數字）通過。
 
 ## E3 / S3.2 / K3.2.1
 
@@ -183,7 +189,8 @@
 - 完成時間：2026-12-08 18:33
 - 備註：先前為模擬交付，已重開
 - 備註：先前的執行中是批次標記，實際沒有開始做，已改回未開始
-- 交付說明：run.js recRowHtml/segTableHtml：月嫂級別右邊新增唯一一欄，表頭「加值／報價」，title 寫單位「每日、新台幣」。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：表頭順序 #、月嫂、月嫂級別、加值／報價、會員…，沒有名叫「報價」的欄，加值／報價只出現一次。
+- 交付說明：run.js recRowHtml/segTableHtml：月嫂級別右邊新增唯一一欄，表頭「加值／報價」，title 寫單位「每日、新台幣」。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：畫面 mod_quote/tests/e2e_gap_rewrite_20261208.py 的 T015_ui_one_column_right_of_level_shows_personal_slash_final（依 quote_formula.json ui.level_column：月嫂級別右邊唯一一欄「加值／報價」，沒有「報價」欄；20 個可算格子右側＝定義檔底價＋個人加減價）通過。
 
 ## E3 / S3.2 / K3.2.2
 
@@ -221,6 +228,7 @@
 - 開始時間：2026-12-08 18:26
 - 完成時間：2026-12-08 18:26
 - 交付說明：caregiver_personal 表沒有每日最終報價欄，最終報價只在 quote.final_quote(row_base, 案件附加費) 算出。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T018（PRAGMA 無 final 欄；重查後 底價＋淨和＋案件附加費 100 相符）通過。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T018_def_caregiver_table_has_no_final_quote_column 通過；test_T018_def_new_connection_right_side_equals_cache_plus_case（關掉資料庫後另開新連線、再經 API 重載，右側＝底價＋淨和＋案件附加費 150）通過；畫面 T018_ui_reload_right_equals_cache_plus_saved_surcharge（新分頁重跑推薦，附加費仍是 400，20 個可算格子右側＝快取＋400、快取＝底價＋個人加減價）通過。
 
 ## E3 / S3.3 / K3.3.3
 
@@ -233,7 +241,8 @@
 - 開始時間：2026-12-08 18:33
 - 完成時間：2026-12-08 18:33
 - 備註：先前的執行中是批次標記，實際沒有開始做，已改回未開始
-- 交付說明：run.js applySurchargeTotal(total)：每列右側＝data-base（row_base 快取）＋新附加費，只用畫面上的快取做加法。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：存檔時只打了一個 API（POST /api/system1/quote/case），沒有重查 context／底價／個人表；pytest test_T019_T028（monkeypatch 確認不呼叫 lookup_floor、get_personal）通過。
+- 交付說明：run.js applySurchargeTotal(total)：每列右側＝data-base（row_base 快取）＋新附加費，只用畫面上的快取做加法。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T019_def_save_api_does_not_requery_floor_or_personal（存檔 API 時底價查詢、個人表、重灌入口只要被呼叫就失敗）通過；test_T019_def_batch_add_right_equals_cache_plus_new_surcharge 通過；畫面 T019_ui_save_sends_only_case_request_no_requery（存檔後 3 秒內網路只有一個 POST /api/system1/quote/case）與 T019_ui_right_side_equals_cache_plus_new_surcharge（20 個有快取的列右側＝快取＋400）通過。
 
 ## E4 勾選 / S4.1 / K4.1.1
 
@@ -284,6 +293,7 @@
 - 完成時間：2026-12-08 18:26
 - 備註：先前為模擬交付，已重開
 - 交付說明：大寶照顧（托育保母／育嬰師為大寶協助照顧）四項可複選，lines() 合併成一行，金額 min(實際和, 400)。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T023（兩項 200、四項 400 封頂）通過。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T023_def_cap_value_is_400_in_definition_files、test_T023_def_four_items_multi_select_and_sum_capped（三種服務類型四項同時勾選、合併一行）、test_T023_def_below_cap_uses_actual_sum 通過；test_T023_def_cap_triggers_when_raw_sum_exceeds_400 通過：定義檔現行價目四項各 100、合計剛好 400，真實價目碰不到上限，所以用價目副本把每項調成 150 灌入，3 項 450、4 項 600 都以 400 入加總，存檔讀回也是 400。
 
 ## E4 / S4.1 / K4.1.5
 
@@ -296,7 +306,8 @@
 - 開始時間：2026-12-08 18:33
 - 完成時間：2026-12-08 18:33
 - 備註：先前的執行中是批次標記，實際沒有開始做，已改回未開始
-- 交付說明：樓層費在選單裡是數字輸入框（層數），後台 SurchargeSelection.set_floors 算 層數×每層 100，不能當勾選。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：對話框有 input[name=floors][type=number]，沒有樓層費勾選框；pytest test_T024（4 層＝400，勾選樓層費丟錯）通過。
+- 交付說明：樓層費在選單裡是數字輸入框（層數），後台 SurchargeSelection.set_floors 算 層數×每層 100，不能當勾選。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：畫面 mod_quote/tests/e2e_gap_rewrite_20261208.py 的 T024_ui_floor_count_input_priced_per_floor（對話框是層數輸入框、沒有樓層費勾選框；填 2 層存檔，樓層費行＝2×每層 100，每層價取自 service_surcharges.json）通過。
 
 ## E4 / S4.1 / K4.1.6
 
@@ -320,7 +331,8 @@
 - 狀態：已交付
 - 開始時間：2026-12-08 18:33
 - 完成時間：2026-12-08 18:33
-- 交付說明：附加費未存過時 /quote/context 回 surcharge_total=0，姓名下顯示 0（按鈕），點下去打開服務附加費多選對話框；admin 靜態頁全文沒有「未輸入」。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：初始為 /0，點 0 後 #quoteSurchargeDialog 開啟（10 組選項），頁面無「未輸入」。pytest test_T026 通過。
+- 交付說明：附加費未存過時 /quote/context 回 surcharge_total=0，姓名下顯示 0（按鈕），點下去打開服務附加費多選對話框；admin 靜態頁全文沒有「未輸入」。pytest test_T026 通過。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：畫面 mod_quote/tests/e2e_gap_rewrite_20261208.py 的 T026_ui_unsaved_shows_zero_and_click_opens_menu（空白資料庫下 40 個附加費按鈕都是 0，頁面沒有「未輸入」，點 0 打開服務附加費多選）通過。
 
 ## E4 / S4.3 / K4.3.1
 
@@ -344,7 +356,8 @@
 - 狀態：已交付
 - 開始時間：2026-12-08 18:33
 - 完成時間：2026-12-08 18:33
-- 交付說明：存附加費後同一推薦結果所有列一起改：右側全部＋新附加費，左側個人加減價不動，所有姓名下附加費一起換。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：勾 樓層 2 層＋餐費＋大寶洗澡＝400 後，20 列右側全部＋400、左側完全相同，姓名下變「2650/400」；重新整理並重跑推薦後仍是 400、格子與存檔後一致（案件附加費已寫入 SQLite）。
+- 交付說明：存附加費後同一推薦結果所有列一起改：右側全部＋新附加費，左側個人加減價不動，所有姓名下附加費一起換。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：畫面 mod_quote/tests/e2e_gap_rewrite_20261208.py 的 T028_ui_all_40_cells_left_side_unchanged 與 T028_ui_all_name_lines_show_new_surcharge 通過；T028_ui_all_40_cells_right_side_cache_plus_new_surcharge 失敗：40 格中 20 格右側＝快取＋400，另 20 格（缺服務人員人格特質兩區、沒有個人加減價資料的月嫂）沒有快取，右側維持「—」，不符 AC「每一列」；與 T-016、T-012 待決事項有關，產品程式未改。
 
 ## E5 個人加減價 / S5.1 / K5.1.1
 
@@ -369,6 +382,7 @@
 - 開始時間：2026-12-08 18:26
 - 完成時間：2026-12-08 18:26
 - 交付說明：compute_personal 不讀入職門檻的金額（定義檔該區段 pricing_status 仍是「不計入個人加減價」，原樣保留）；只拿它的證照類別清單給缺證扣分用。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T030_T038（三種服務類型定義檔都保留標記；加了科系文字淨和不變）通過。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T030_def_threshold_items_never_become_amount_entries（12 組證照文字，入職門檻項目都沒有變成金額）通過；test_T030_def_threshold_section_kept_and_marked_not_counted 通過；test_T030_def_license_text_moves_only_missing_cert_deduction_per_keyword_map 12 組中 5 組通過、7 組失敗：程式用 personal.py 自訂的 CERT_KEYWORDS，不是定義檔 certificate_keyword_map。定義檔關鍵字「中餐丙級」「藥膳」「嬰幼兒照護」「嬰兒按摩」「cbm」「新生兒照護」「感覺統合」命中時程式仍扣 100；只寫「培訓」就被當成具備月嫂培訓；「備註」欄沒有比對。屬程式偏離，產品程式未改。
 
 ## E5 / S5.1 / K5.1.3
 
@@ -465,6 +479,7 @@
 - 開始時間：2026-12-08 18:26
 - 完成時間：2026-12-08 18:26
 - 交付說明：科系只存在入職門檻區段，compute_personal 不產生任何科系金額（EXCLUDED_ITEMS 含「科系」）。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T030_T038 通過。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T038_def_department_text_does_not_change_net（三種服務類型各把定義檔每個科系詞加進證照、受訓單位、備註，沒有科系金額，淨和只隨定義檔缺證扣分變動）3 項通過；test_T038_def_department_stays_in_threshold_section_only（科系只在入職門檻、加值與扣分沒有科系、quote_formula.json exclusions 含科系）通過。
 
 ## E6 爬蟲 / S6.1 / K6.1.1
 
@@ -477,7 +492,8 @@
 - 開始時間：2026-12-08 18:34
 - 完成時間：2026-12-08 18:34
 - 備註：先前的執行中是批次標記，實際沒有開始做，已改回未開始
-- 交付說明：System1模組/admin/static/pages/run.html：在「預覽可媒合產媽」左邊加「更新表單資料」按鈕（btnRefreshForms），只有點擊才呼叫 POST /api/system1/quote/refresh-forms，沒有排程控制；這一輪沒回來前按鈕停用。實際執行 run.bat 是 T-040，box 上沒有該路徑，API 會回 503「找不到 run.bat」。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：按鈕文字「更新表單資料」、位置在預覽按鈕左邊同一列，頁面沒有「排程」字樣。註：參考資料夾裡的 run.html 原型本來就有這顆按鈕，這次是改真正的 admin 頁。
+- 交付說明：System1模組/admin/static/pages/run.html：在「預覽可媒合產媽」左邊加「更新表單資料」按鈕（btnRefreshForms），只有點擊才呼叫 POST /api/system1/quote/refresh-forms，沒有排程控制；這一輪沒回來前按鈕停用。實際執行 run.bat 是 T-040，box 上沒有該路徑，API 會回 503「找不到 run.bat」。註：參考資料夾裡的 run.html 原型本來就有這顆按鈕，這次是改真正的 admin 頁。
+- 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T039_def_button_markup_manual_only_no_schedule（靜態）通過；畫面 mod_quote/tests/e2e_gap_rewrite_20261208.py 的 T039_ui_button_text_and_left_of_preview、T039_ui_not_automatic_before_click（載入、推薦、存檔過程都沒有呼叫）、T039_ui_click_sends_one_post_and_reports_result（真的點按鈕：只送一次 POST /api/system1/quote/refresh-forms，回 503 找不到 run.bat，按鈕停用後恢復，畫面顯示失敗提示）、T039_ui_no_schedule_control 都通過。box 上沒有 run.bat，成功結束碼屬 T-040，未驗。
 
 ## E6 / S6.1 / K6.1.2
 
