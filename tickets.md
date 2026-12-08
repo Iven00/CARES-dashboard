@@ -58,12 +58,13 @@
 - AC：底價、價目、order_key、月嫂加國內或海外都能唯一辨識一列。
 - DOD：同一鍵再寫入是更新。
 - DOR：T-004 的四表已建立。
-- 狀態：執行中
+- 狀態：已交付
 - 開始時間：2026-12-08 18:21
 - 完成時間：2026-12-08 18:23
 - 交付說明：主鍵：floor_prices(demand,scope,region,hours)、service_surcharges(demand,item,condition,scope)、case_surcharges(order_key)、caregiver_personal(caregiver_id,demand,scope)，寫入全用 ON CONFLICT DO UPDATE。月嫂表多帶 demand 一鍵，讓同一人當月嫂／育嬰師時不互蓋（T-031 要用）。驗證：pytest mod_quote/tests/test_e1_e2_tables.py 全部通過（test_T005：PRAGMA 主鍵相符、重灌後列數不變）。
 - 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T005_def_fixed_and_case_keys_identify_one_row（底價、價目、order_key 主鍵與定義檔鍵一致，同鍵再插入被擋）通過；test_T005_def_rewrite_same_key_updates_value（四表同鍵改值後列數不變、值已更新）通過；test_T005_def_caregiver_row_key_is_caregiver_plus_domestic_or_overseas 失敗：程式的月嫂個人表主鍵是 caregiver_id＋demand＋scope，比 AC 與 SRS 2.1「月嫂加國內或海外」多了服務類型，屬程式偏離，產品程式未改。
-- 備註（2026-12-09 依睿思 00:27 定案修改，狀態維持未開始）：睿思 2026-12-09 00:27 定案：月嫂個人加減價表主鍵＝月嫂＋國內或海外，不帶服務類型；caregiver_id＝姓名＋手機（同 T-012）。已改：mod_quote/db.py 主鍵改為 (caregiver_id, scope)，demand 欄保留為非鍵屬性，既有資料庫自動重建（同一 caregiver_id＋scope 多列時留 computed_at 最新一列）；personal.py 的 ON CONFLICT 與 get_personal 改為只依 caregiver_id＋scope；test_e1_e2_tables.py::test_T005_primary_keys_and_upsert 的預期主鍵改為 [caregiver_id, scope]。結果：T-005 四項測試 4/4 通過；全套 142 項 141 通過，唯一沒過的是 test_T031_pick_by_demand_and_scope（T-031，已交付）：同一人存月嫂、育嬰師兩種服務類型時，新主鍵只留後寫入的育嬰師那筆，月嫂國內讀到 −200，預期 −100。T-031 的 AC「月嫂國內案件讀月嫂的國內淨和，不讀育嬰或海外」要求依服務類型取淨和，與本次定案衝突；未全過不得已交付，狀態維持未開始。瀏覽器端到端 16/16、T-016 畫面檢查 5/5 通過。
+- 備註（2026-12-09 依睿思 00:42 定案）：睿思 2026-12-09 00:42 定案：「T-005 月嫂個人加減價表的主鍵改回『月嫂加服務類型加國內或海外』，服務類型必須保留，因為同一位月嫂可能有多種服務（如月嫂和育嬰師），加減價不同，鍵需要區分服務才能正確存取。」00:27 版（主鍵不帶服務類型）已撤回：程式與 test_e1_e2_tables.py 還原，主鍵回到 (caregiver_id, demand, scope)；新增的自動重建改為把兩欄主鍵的既有資料庫重建回三欄，原有列全部保留。原本沒過的 test_T005_def_caregiver_row_key_is_caregiver_plus_domestic_or_overseas 改名為 ..._plus_demand_plus_domestic_or_overseas，預期主鍵改為 [caregiver_id, demand, scope]，並加驗同一人同一國內、不同服務類型可各存一筆。
+- 測試紀錄（2026-12-09 00:46）：pytest mod_quote/tests：全套 142 項 142 通過；T-005 四項 4/4 通過；T-031（test_T031_pick_by_demand_and_scope）通過；瀏覽器端到端（run_e2e_retry.sh）16/16 通過。端到端資料庫 caregiver_personal 主鍵為三欄，國內、海外各 2238 列。
 
 ## E2 / S2.2 / K2.2.1
 
