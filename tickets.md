@@ -147,12 +147,14 @@
 - AC：同一人可有國內、海外兩筆，缺項名稱隨筆讀出。
 - DOD：依案件的國內或海外只取到一筆。
 - DOR：月嫂有穩定的識別，不以姓名單獨當唯一鍵時要先定規則。此票開工前先用現有月嫂識別。
-- 狀態：執行中
+- 狀態：已交付
 - 開始時間：2026-12-09 00:57
-- 交付說明：personal.save_personal/get_personal：caregiver_personal 依 (caregiver_id, demand, scope) 存國內、海外各一筆，missing_json 存缺項名稱；識別沿用月嫂池 caregiver_id（與月嫂資料以姓名對檔，同名再比客服接案日期）。驗證：pytest mod_quote/tests/test_e3_e4_e5.py::test_T012 通過；真實資料 407 位月嫂中 406 位對到月嫂資料。
+- 完成時間：2026-12-09 01:05
+- 交付說明：依睿思 2026-12-09 00:57 定案（personal_value_add_definitions.json caregiver_identity_rule）全線改用 caregiver_id＝姓名＋電話（utils.caregiver_id_from，電話只留數字）。月嫂池前處理（mod_b/clean.py、integrate.py、store.py、資料/前處理 preprocess.py、preprocess_integrated.py、utils.py）同名同電話合併、同名不同電話分開；只有姓名的人格特質只掛在姓名唯一的月嫂，同名多位都不串、分數留空並列入缺人格特質。已重產月嫂池 caregiver_profiles.csv（416 位）。personal.build_caregiver_records 改依 caregiver_id 直接對月嫂資料，不再以姓名比對；滿意度只有姓名，姓名對到多位月嫂時不串、留空；缺人格特質月嫂（609 位）同樣用姓名＋電話 ID 補算。可顯示的 1025 位月嫂全部有個人加減價（修正前 603 位沒有）。caregiver_personal 主鍵維持 (caregiver_id, demand, scope)，國內、海外各一筆，missing_json 存缺項名稱。mod_s1/runtime.py：KG／KNN 歷史資料仍是舊版姓名 ID，只在姓名唯一時對回取歷史特徵（月嫂池 416 位中 397 位對到 KG），同名多位不串。
 - 備註：以姓名比對月嫂（407 位對到 406 位）是自訂判斷，依睿思指示撤回，待正式定義
 - 備註（2026-12-09 識別方式那一半，狀態維持未開始）：姓名＋手機的修改檔（/workspace/cares-caregiver-phone.patch）只套在暫存副本 /workspace/cares-t012-20261209/scratch 並重產月嫂池，沒有套用到副本 /workspace/cares-b77-full。暫存副本：月嫂池 422 位的 caregiver_id 全部改成姓名＋手機，但存檔的 caregiver_profiles.csv 在副本仍是舊的姓名 hash；personal.py 補算缺人格月嫂時仍用姓名 hash 對 caregiver_id，所以推薦端可顯示的 1025 位中有 603 位沒有個人加減價（T-028 會退步）。同名者：修改檔把人格特質只掛在舊版姓名去重留下的那一列，劉麗華、李麗琴、謝嘉容在池中各仍有一筆人格分數，不符睿思「同名都不串、分數留空」的定案。另 caregiver_personal 主鍵已依 00:27 定案改為 (caregiver_id, scope)，會使 T-031 沒過。因此不套用，T-012 維持未開始。
 - 備註（2026-12-09 00:57 阻塞解除）：睿思定案月嫂身分識別規則，已寫入 personal_value_add_definitions.json 的 caregiver_identity_rule：以姓名加電話作為唯一鍵；同名不同電話視為不同人；同名同電話視為同一人並合併處理。開工前條件已滿足，開始執行。
+- 測試紀錄（2026-12-09，預期值取自定義檔 caregiver_identity_rule）：mod_quote/tests/test_t012_identity_20261209.py 7 項通過（規則已定案且唯一鍵為姓名＋電話；同名不同電話不同 ID；同名同電話合併；人格特質同名多位不串；真實資料每位可顯示月嫂都有紀錄且 ID 為姓名＋電話；同名多位滿意度留空；每位月嫂國內、海外各一筆且缺項名稱逐筆讀回）。pytest mod_quote/tests 全部 149/149 通過（原 142 項含 T-005、T-028、T-031 全綠）；E2E 16/16 通過（含 T028_ui_all_40_cells_right_side_cache_plus_new_surcharge）；T-016 E2E 5/5 通過。
 
 ## E3 畫面 / S3.1 / K3.1.1
 
