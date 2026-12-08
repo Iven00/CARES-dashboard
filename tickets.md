@@ -155,6 +155,7 @@
 - 備註（2026-12-09 識別方式那一半，狀態維持未開始）：姓名＋手機的修改檔（/workspace/cares-caregiver-phone.patch）只套在暫存副本 /workspace/cares-t012-20261209/scratch 並重產月嫂池，沒有套用到副本 /workspace/cares-b77-full。暫存副本：月嫂池 422 位的 caregiver_id 全部改成姓名＋手機，但存檔的 caregiver_profiles.csv 在副本仍是舊的姓名 hash；personal.py 補算缺人格月嫂時仍用姓名 hash 對 caregiver_id，所以推薦端可顯示的 1025 位中有 603 位沒有個人加減價（T-028 會退步）。同名者：修改檔把人格特質只掛在舊版姓名去重留下的那一列，劉麗華、李麗琴、謝嘉容在池中各仍有一筆人格分數，不符睿思「同名都不串、分數留空」的定案。另 caregiver_personal 主鍵已依 00:27 定案改為 (caregiver_id, scope)，會使 T-031 沒過。因此不套用，T-012 維持未開始。
 - 備註（2026-12-09 00:57 阻塞解除）：睿思定案月嫂身分識別規則，已寫入 personal_value_add_definitions.json 的 caregiver_identity_rule：以姓名加電話作為唯一鍵；同名不同電話視為不同人；同名同電話視為同一人並合併處理。開工前條件已滿足，開始執行。
 - 測試紀錄（2026-12-09，預期值取自定義檔 caregiver_identity_rule）：mod_quote/tests/test_t012_identity_20261209.py 7 項通過（規則已定案且唯一鍵為姓名＋電話；同名不同電話不同 ID；同名同電話合併；人格特質同名多位不串；真實資料每位可顯示月嫂都有紀錄且 ID 為姓名＋電話；同名多位滿意度留空；每位月嫂國內、海外各一筆且缺項名稱逐筆讀回）。pytest mod_quote/tests 全部 149/149 通過（原 142 項含 T-005、T-028、T-031 全綠）；E2E 16/16 通過（含 T028_ui_all_40_cells_right_side_cache_plus_new_surcharge）；T-016 E2E 5/5 通過。
+- 備註（2026-12-09 02:51 月嫂唯一鍵改三欄）：依睿思 2026-12-09 02:11 改定（personal_value_add_definitions.json caregiver_identity_rule），月嫂唯一鍵由姓名＋電話改為姓名＋電話＋生日三欄；程式全線改用三欄產生 caregiver_id（生日空值不合併），已重建月嫂主檔、特徵資料、知識圖、歷史相似度與個人加減價表，舊編號殘留 0；T-012 測試改照三欄定義，全套單元測試 167/167、端對端 16/16、T-016 端對端 5/5 通過。
 
 ## E3 畫面 / S3.1 / K3.1.1
 
