@@ -63,7 +63,7 @@
 - 完成時間：2026-12-08 18:23
 - 交付說明：主鍵：floor_prices(demand,scope,region,hours)、service_surcharges(demand,item,condition,scope)、case_surcharges(order_key)、caregiver_personal(caregiver_id,demand,scope)，寫入全用 ON CONFLICT DO UPDATE。月嫂表多帶 demand 一鍵，讓同一人當月嫂／育嬰師時不互蓋（T-031 要用）。驗證：pytest mod_quote/tests/test_e1_e2_tables.py 全部通過（test_T005：PRAGMA 主鍵相符、重灌後列數不變）。
 - 測試紀錄（2026-12-08 重寫，預期值取自定義檔）：mod_quote/tests/test_gap_rewrite_20261208.py::test_T005_def_fixed_and_case_keys_identify_one_row（底價、價目、order_key 主鍵與定義檔鍵一致，同鍵再插入被擋）通過；test_T005_def_rewrite_same_key_updates_value（四表同鍵改值後列數不變、值已更新）通過；test_T005_def_caregiver_row_key_is_caregiver_plus_domestic_or_overseas 失敗：程式的月嫂個人表主鍵是 caregiver_id＋demand＋scope，比 AC 與 SRS 2.1「月嫂加國內或海外」多了服務類型，屬程式偏離，產品程式未改。
-- 備註（2026-12-09 依睿思指令重測）：pytest mod_quote/tests -k T005 共 4 項 3 通過，test_T005_def_caregiver_row_key_is_caregiver_plus_domestic_or_overseas 失敗（程式主鍵 caregiver_id＋demand＋scope）。未全過不得已交付，改未開始；程式與測試都沒改。卡在文件互相衝突，待睿思定：本票 AC「月嫂加國內或海外都能唯一辨識一列」、SRS 2.1「一位月嫂存國內、海外各一筆淨和」；但 SRS 2.3「個人加減價的金額檔位用這筆案件的服務類型，以及國內或海外」、T-031 AC「月嫂國內案件讀月嫂的國內淨和，不讀育嬰或海外」，個人加值定義檔月嫂／托育保母／育嬰師的加值扣分各不相同。主鍵不含服務類型，就存不下同一人不同服務類型的淨和。
+- 備註（2026-12-09 依睿思 00:27 定案修改，狀態維持未開始）：睿思 2026-12-09 00:27 定案：月嫂個人加減價表主鍵＝月嫂＋國內或海外，不帶服務類型；caregiver_id＝姓名＋手機（同 T-012）。已改：mod_quote/db.py 主鍵改為 (caregiver_id, scope)，demand 欄保留為非鍵屬性，既有資料庫自動重建（同一 caregiver_id＋scope 多列時留 computed_at 最新一列）；personal.py 的 ON CONFLICT 與 get_personal 改為只依 caregiver_id＋scope；test_e1_e2_tables.py::test_T005_primary_keys_and_upsert 的預期主鍵改為 [caregiver_id, scope]。結果：T-005 四項測試 4/4 通過；全套 142 項 141 通過，唯一沒過的是 test_T031_pick_by_demand_and_scope（T-031，已交付）：同一人存月嫂、育嬰師兩種服務類型時，新主鍵只留後寫入的育嬰師那筆，月嫂國內讀到 −200，預期 −100。T-031 的 AC「月嫂國內案件讀月嫂的國內淨和，不讀育嬰或海外」要求依服務類型取淨和，與本次定案衝突；未全過不得已交付，狀態維持未開始。瀏覽器端到端 16/16、T-016 畫面檢查 5/5 通過。
 
 ## E2 / S2.2 / K2.2.1
 
@@ -200,10 +200,11 @@
 - AC：格子為 `{個人加減價}/{每日最終報價}`。
 - DOD：左右兩個數都能讀到。
 - DOR：T-015 的欄已出現。
-- 狀態：未開始
+- 狀態：已交付
 - 開始時間：2026-12-08 18:33
 - 交付說明：加值／報價格子顯示 {個人加減價}/{每日最終報價}，兩個數各在自己的 span（quote-personal、quote-final），缺項名稱放在 title。E2E 證據：/workspace/cares-run-logs/grok_exec_e2e_ui_*.json（headless Chrome 在副本 admin_portal 18790 跑真實推薦，產媽 mother_38a51614f23d 高雄市鼓山區 9H 月嫂）：20 列格子符合「整數/整數」（例 150/2800），每列右側＝底價 2650＋左側；另 20 列是缺人格名單裡、月嫂池沒有個人資料的月嫂，顯示「—/—」，不顯示 0。
-- 備註：缺個人資料的 20 位顯示「—/—」是自訂判斷，依睿思指示撤回，待正式定義
+- 備註：原「缺個人資料的 20 位顯示『—/—』」是自訂判斷，已撤回。依據：quote_formula.json personal_missing「能算的先顯示淨和。缺項若規則要扣分，直接扣進淨和。無需扣分的該項填 0，並標「缺項」。」T-028 修正後，推薦結果列出的月嫂（含缺人格特質者）都有個人加減價，畫面不再出現「—/—」。
+- 測試紀錄（2026-12-09 依定義檔複核）：T-016 專用畫面檢查（/workspace/cares-fix3-20261209/t016/e2e_t016.py，headless Chrome，副本 admin_portal 18796）5/5 通過：40 格全是 {整數}/{整數}、0 格含橫線、右側＝定義檔底價 2650＋左側、畫面與後端每一列數字一致、後端有缺項的 40 列畫面都標「缺項」。瀏覽器端到端（e2e_retry）16/16 通過。全套 pytest 142 項 141 通過（唯一沒過的是 T-031，與 T-016 無關）。
 
 ## E3 / S3.3 / K3.3.1
 
