@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月嫂報價</title>
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #5c6770;
+    --line: #d5dde3;
+    --paper: #f4f7f8;
+    --sheet: #fff;
+    --money: #0f6e56;
+    --focus: #0b3a82;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  header, main { padding: 1rem 1.25rem 0; }
+  h1 { font-size: 1.35rem; margin: 0 0 0.25rem; }
+  .formula { margin: 0; color: var(--muted); }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: end;
+    margin: 0.8rem 0;
+  }
+  label { display: grid; gap: 0.15rem; font-size: 0.85rem; }
+  select, input[type="number"], button {
+    font: inherit;
+    color: inherit;
+    min-height: 2.25rem;
+  }
+  select, input[type="number"] {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    padding: 0.2rem 0.4rem;
+  }
+  .actions { display: flex; gap: 0.4rem; margin-left: auto; align-items: center; }
+  button {
+    background: var(--sheet);
+    border: 1px solid var(--ink);
+    padding: 0.2rem 0.7rem;
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  #note { min-height: 1.4rem; margin: 0 0 0.6rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--sheet);
+  }
+  th, td { border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; padding: 0.55rem 0.7rem; }
+  th { font-weight: 600; }
+  .who { font-weight: 700; }
+  .kind { color: var(--muted); }
+  .pair { font-variant-numeric: tabular-nums; color: var(--money); font-weight: 700; }
+  .pair button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    min-height: 0;
+    padding: 0;
+    text-decoration: underline;
+  }
+  .quote { font-variant-numeric: tabular-nums; font-weight: 700; }
+  dialog { border: 1px solid var(--ink); padding: 1rem; max-width: 36rem; }
+  dialog::backdrop { background: rgba(28, 36, 48, 0.35); }
+  fieldset { border: 1px solid var(--line); margin: 0 0 0.6rem; }
+  legend { padding: 0 0.3rem; }
+  .row { display: flex; justify-content: space-between; gap: 1rem; }
+  dialog menu { display: flex; justify-content: flex-end; gap: 0.4rem; padding: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>推薦結果報價</h1>
+  <p class="formula" id="formula">讀取報價公式…</p>
+</header>
+<main>
+  <form class="bar" id="case">
+    <label>服務類型<select id="demand" name="demand"></select></label>
+    <label>國內或海外<select id="scope" name="scope"></select></label>
+    <label>區域<select id="region" name="region"></select></label>
+    <label>時數<select id="hours" name="hours">
+      <option>9H</option>
+      <option selected>24H</option>
+    </select></label>
+    <div class="actions">
+      <button type="button" id="refresh">更新表單資料</button>
+      <button type="button" id="preview">預覽可媒合產媽</button>
+    </div>
+  </form>
+  <p id="note" role="status"></p>
+  <table id="result">
+    <caption class="visually-hidden" style="position:absolute;clip:rect(0 0 0 0)">月嫂報價。姓名下方是區域最低價與服務附加費，月嫂級別右邊是加值／報價。</caption>
+    <thead>
+      <tr>
+        <th scope="col">姓名</th>
+        <th scope="col">月嫂級別</th>
+        <th scope="col">加值／報價</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<dialog id="menu">
+  <form method="dialog" id="menu-form">
+    <h2>服務附加費</h2>
+    <div id="menu-body"></div>
+    <menu>
+      <button type="submit" value="cancel">關閉</button>
+      <button type="submit" value="ok">套用</button>
+    </menu>
+  </form>
+</dialog>
+<script>
+const SINGLE = new Set(["同住成員人數", "居住環境", "飲食習慣", "養寵物", "代買菜", "雙胞胎", "雙胞胎/大小寶一起托育"]);
+const ELDER = new Set(["大寶照顧", "大寶協助照顧"]);
+const files = ["quote_formula.json", "market_floor_prices.json", "service_surcharges.json", "personal_value_add_definitions.json"];
+const picked = new Map();
+let floors = 0;
+let crawlBusy = false;
+let data = null;
+
+function money(n) { return new Intl.NumberFormat("zh-Hant").format(n); }
+function note(text) { document.getElementById("note").textContent = text; }
+
+async function load() {
+  const out = {};
+  await Promise.all(files.map(async (name) => {
+    const res = await fetch(name, { cache: "no-store" });
+    if (!res.ok) throw new Error(name + " " + res.status);
+    out[name] = await res.json();
+  }));
+  return out;
+}
+
+function regionsFor(scope) {
+  return data["market_floor_prices.json"].regions[scope] || [];
+}
+
+function fillSelect(select, values, keep) {
+  const prev = keep && values.includes(select.value) ? select.value : values[0];
+  select.replaceChildren();
+  values.forEach((value) => {
+    const opt = document.createElement("option");
+    opt.value = value;
+    opt.textContent = value;
+    select.append(opt);
+  });
+  if (prev) select.value = prev;
+}
+
+function floorRecord() {
+  const demand = document.getElementById("demand").value;
+  const scope = document.getElementById("scope").value;
+  const region = document.getElementById("region").value;
+  const hours = document.getElementById("hours").value;
+  return data["market_floor_prices.json"].records.find((row) =>
+    row.demand === demand && row.scope === scope && row.region === region && row.hours === hours
+  ) || null;
+}
+
+function catalog() {
+  const demand = document.getElementById("demand").value;
+  const scope = document.getElementById("scope").value;
+  const hours = document.getElementById("hours").value;
+  return data["service_surcharges.json"].records.filter((row) => {
+    if (row.demand !== demand || row.scope !== scope) return false;
+    if (String(row.item).includes("急迫")) return false;
+    if (row.amount === null || row.amount === undefined) return false;
+    if (row.hours && row.hours !== hours) return false;
+    return true;
+  });
+}
+
+function surchargeTotal() {
+  let elder = 0;
+  let rest = 0;
+  catalog().forEach((row) => {
+    if (row.item === "樓層費") return;
+    const on = picked.get(row.item + "\n" + row.condition);
+    if (!on) return;
+    if (ELDER.has(row.item)) elder += row.amount;
+    else rest += row.amount;
+  });
+  const floorFee = catalog().some((row) => row.item === "樓層費") ? Math.max(0, floors) * 100 : 0;
+  return rest + Math.min(400, elder) + floorFee;
+}
+
+function paint() {
+  const body = document.getElementById("rows");
+  body.replaceChildren();
+  const record = floorRecord();
+  const floor = record ? record.floor_price : null;
+  const extra = surchargeTotal();
+  const tr = document.createElement("tr");
+  const name = document.createElement("td");
+  const who = document.createElement("div");
+  who.className = "who";
+  who.textContent = "尚無月嫂姓名";
+  const kind = document.createElement("div");
+  kind.className = "kind";
+  kind.textContent = "(" + document.getElementById("demand").value + ")";
+  const pair = document.createElement("div");
+  pair.className = "pair";
+  const floorText = floor === null || floor === undefined ? "無底價" : money(floor);
+  pair.append(document.createTextNode(floorText + "/"));
+  const extraBtn = document.createElement("button");
+  extraBtn.type = "button";
+  extraBtn.textContent = money(extra);
+  extraBtn.addEventListener("click", openMenu);
+  pair.append(extraBtn);
+  name.append(who, kind, pair);
+  const level = document.createElement("td");
+  level.textContent = "—";
+  const quote = document.createElement("td");
+  quote.className = "quote";
+  quote.textContent = "缺項/—";
+  tr.append(name, level, quote);
+  body.append(tr);
+}
+
+function openMenu() {
+  const box = document.getElementById("menu-body");
+  box.replaceChildren();
+  const groups = new Map();
+  catalog().forEach((row) => {
+    if (!groups.has(row.item)) groups.set(row.item, []);
+    groups.get(row.item).push(row);
+  });
+  groups.forEach((rows, item) => {
+    const field = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = item;
+    field.append(legend);
+    if (item === "樓層費") {
+      const label = document.createElement("label");
+      label.textContent = "層數";
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = "0";
+      input.step = "1";
+      input.name = "floors";
+      input.value = String(floors);
+      label.append(input);
+      field.append(label);
+    } else if (SINGLE.has(item)) {
+      rows.forEach((row) => {
+        const label = document.createElement("label");
+        label.className = "row";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "single-" + item;
+        input.value = row.condition;
+        input.checked = picked.get(item + "\n" + row.condition) === true;
+        label.append(input, document.createTextNode(row.condition + "　" + money(row.amount)));
+        field.append(label);
+      });
+    } else {
+      rows.forEach((row) => {
+        const label = document.createElement("label");
+        label.className = "row";
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "check";
+        input.value = item + "\n" + row.condition;
+        input.checked = picked.get(item + "\n" + row.condition) === true;
+        label.append(input, document.createTextNode(row.condition + "　" + money(row.amount)));
+        field.append(label);
+      });
+    }
+    box.append(field);
+  });
+  document.getElementById("menu").showModal();
+}
+
+function applyMenu() {
+  const form = document.getElementById("menu-form");
+  picked.clear();
+  form.querySelectorAll("input[type=radio]:checked").forEach((input) => {
+    const item = input.name.slice("single-".length);
+    picked.set(item + "\n" + input.value, true);
+  });
+  form.querySelectorAll("input[type=checkbox]:checked").forEach((input) => {
+    picked.set(input.value, true);
+  });
+  const floorInput = form.querySelector("input[name=floors]");
+  floors = floorInput ? Math.max(0, Number(floorInput.value) || 0) : 0;
+  paint();
+}
+
+function bindCase() {
+  const floorsFile = data["market_floor_prices.json"];
+  fillSelect(document.getElementById("demand"), floorsFile.demands, true);
+  fillSelect(document.getElementById("scope"), floorsFile.scopes, true);
+  fillSelect(document.getElementById("region"), regionsFor(document.getElementById("scope").value), true);
+  document.getElementById("formula").textContent = data["quote_formula.json"].formula + "。單位每日、新台幣。";
+  document.getElementById("scope").addEventListener("change", () => {
+    fillSelect(document.getElementById("region"), regionsFor(document.getElementById("scope").value), false);
+    picked.clear();
+    floors = 0;
+    paint();
+  });
+  ["demand", "hours"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", () => {
+      picked.clear();
+      floors = 0;
+      paint();
+    });
+  });
+  document.getElementById("region").addEventListener("change", paint);
+  document.getElementById("preview").addEventListener("click", () => {
+    document.getElementById("result").scrollIntoView({ block: "start" });
+  });
+  document.getElementById("refresh").addEventListener("click", async () => {
+    if (crawlBusy) return;
+    crawlBusy = true;
+    const button = document.getElementById("refresh");
+    button.disabled = true;
+    note("這個頁面不能直接啟動 run.bat。");
+    crawlBusy = false;
+    button.disabled = false;
+  });
+  document.getElementById("menu-form").addEventListener("submit", (event) => {
+    if (event.submitter && event.submitter.value === "ok") applyMenu();
+  });
+  paint();
+  note("JSON 沒有月嫂姓名，也沒有每人的個人加減價。區域最低價與服務附加費來自價目檔。個人加減價顯示缺項。");
+}
+
+load().then((loaded) => {
+  data = loaded;
+  bindCase();
+}).catch((err) => {
+  note("讀不到同目錄的 JSON：" + err.message);
+});
+</script>
+</body>
+</html>

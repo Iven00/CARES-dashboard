@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "title": "市場行情底價（區域最低價）",
+    "currency": "NTD",
+    "unit": "per_day",
+    "description": "依服務需求、服務地區、服務時數組合記錄市場行情底價。海外未提供 9H 底價者標記為 null。",
+    "source_files": [
+      "YesMa_CARES_國內海外月嫂報價與評核整理表_排版對齊版.docx",
+      "YesMa_CARES_國內海外托育保母報價與評核整理表_排版對齊版.docx",
+      "YesMa_CARES_國內海外育嬰師報價與評核整理表_排版對齊版.docx"
+    ],
+    "pricing_formula_note": "每日最終報價＝區域最低價＋服務附加費＋個人加減價（本檔僅含區域最低價／市場行情底價）",
+    "generated_at": "2026-12-07"
+  },
+  "demands": ["月嫂", "托育保母", "育嬰師"],
+  "scopes": ["國內", "海外"],
+  "hours": ["9H", "24H"],
+  "regions": {
+    "國內": ["北北基", "桃竹", "苗中彰投", "雲嘉南高屏", "宜花東", "離島"],
+    "海外": ["紐澳", "中港澳", "歐洲（歐盟）", "加拿大（其他）", "美國", "東南亞"]
+  },
+  "區域對照": {
+    "source": "YESMA.CARES/website/backend/caregiver_line_auth/static/data/regions.json",
+    "note": "縣市清單照 regions.json，再依定案把苗栗從桃竹改到苗中彰投。R2 為桃竹，R3 為苗中彰投。同一縣市的「台」與「臺」都保留。",
+    "items": [
+      {"code": "R1", "region": "北北基", "cities": ["台北市", "臺北市", "新北市", "基隆市"]},
+      {"code": "R2", "region": "桃竹", "cities": ["桃園市", "新竹市", "新竹縣"]},
+      {"code": "R3", "region": "苗中彰投", "cities": ["苗栗縣", "苗栗", "台中市", "臺中市", "彰化縣", "南投縣"]},
+      {"code": "R4", "region": "雲嘉南高屏", "cities": ["雲林縣", "嘉義市", "嘉義縣", "台南市", "臺南市", "高雄市", "屏東縣"]},
+      {"code": "R5", "region": "宜花東", "cities": ["宜蘭縣", "花蓮縣", "台東縣", "臺東縣"]},
+      {"code": "R6", "region": "離島", "cities": ["澎湖縣", "金門縣", "連江縣"]}
+    ]
+  },
+  "floor_prices": {
+    "月嫂": {
+      "國內": {
+        "北北基": { "9H": 2800, "24H": 3800 },
+        "桃竹": { "9H": 2900, "24H": 3900 },
+        "苗中彰投": { "9H": 2650, "24H": 3650 },
+        "雲嘉南高屏": { "9H": 2650, "24H": 3650 },
+        "宜花東": { "9H": 2650, "24H": 3650 },
+        "離島": { "9H": 2800, "24H": 3800 }
+      },
+      "海外": {
+        "紐澳": { "9H": null, "24H": 6200 },
+        "中港澳": { "9H": null, "24H": 6000 },
+        "歐洲（歐盟）": { "9H": null, "24H": 6300 },
+        "加拿大（其他）": { "9H": null, "24H": 6300 },
+        "美國": { "9H": null, "24H": 7300 },
+        "東南亞": { "9H": null, "24H": 6000 }
+      }
+    },
+    "托育保母": {
+      "國內": {
+        "北北基": { "9H": 2400, "24H": 3400 },
+        "桃竹": { "9H": 2550, "24H": 3550 },
+        "苗中彰投": { "9H": 2300, "24H": 3300 },
+        "雲嘉南高屏": { "9H": 2300, "24H": 3300 },
+        "宜花東": { "9H": 2300, "24H": 3300 },
+        "離島": { "9H": 2400, "24H": 3400 }
+      },
+      "海外": {
+        "紐澳": { "9H": null, "24H": 5600 },
+        "中港澳": { "9H": null, "24H": 5400 },
+        "歐洲（歐盟）": { "9H": null, "24H": 5700 },
+        "加拿大（其他）": { "9H": null, "24H": 5700 },
+        "美國": { "9H": null, "24H": 6700 },
+        "東南亞": { "9H": null, "24H": 5400 }
+      }
+    },
+    "育嬰師": {
+      "國內": {
+        "北北基": { "9H": 2600, "24H": 3600 },
+        "桃竹": { "9H": 2750, "24H": 3750 },
+        "苗中彰投": { "9H": 2500, "24H": 3500 },
+        "雲嘉南高屏": { "9H": 2500, "24H": 3500 },
+        "宜花東": { "9H": 2500, "24H": 3500 },
+        "離島": { "9H": 2650, "24H": 3650 }
+      },
+      "海外": {
+        "紐澳": { "9H": null, "24H": 5800 },
+        "中港澳": { "9H": null, "24H": 5600 },
+        "歐洲（歐盟）": { "9H": null, "24H": 5900 },
+        "加拿大（其他）": { "9H": null, "24H": 5900 },
+        "美國": { "9H": null, "24H": 6900 },
+        "東南亞": { "9H": null, "24H": 5600 }
+      }
+    }
+  },
+  "records": [
+    { "demand": "月嫂", "scope": "國內", "region": "北北基", "hours": "9H", "floor_price": 2800 },
+    { "demand": "月嫂", "scope": "國內", "region": "北北基", "hours": "24H", "floor_price": 3800 },
+    { "demand": "月嫂", "scope": "國內", "region": "桃竹", "hours": "9H", "floor_price": 2900 },
+    { "demand": "月嫂", "scope": "國內", "region": "桃竹", "hours": "24H", "floor_price": 3900 },
+    { "demand": "月嫂", "scope": "國內", "region": "苗中彰投", "hours": "9H", "floor_price": 2650 },
+    { "demand": "月嫂", "scope": "國內", "region": "苗中彰投", "hours": "24H", "floor_price": 3650 },
+    { "demand": "月嫂", "scope": "國內", "region": "雲嘉南高屏", "hours": "9H", "floor_price": 2650 },
+    { "demand": "月嫂", "scope": "國內", "region": "雲嘉南高屏", "hours": "24H", "floor_price": 3650 },
+    { "demand": "月嫂", "scope": "國內", "region": "宜花東", "hours": "9H", "floor_price": 2650 },
+    { "demand": "月嫂", "scope": "國內", "region": "宜花東", "hours": "24H", "floor_price": 3650 },
+    { "demand": "月嫂", "scope": "國內", "region": "離島", "hours": "9H", "floor_price": 2800 },
+    { "demand": "月嫂", "scope": "國內", "region": "離島", "hours": "24H", "floor_price": 3800 },
+    { "demand": "月嫂", "scope": "海外", "region": "紐澳", "hours": "9H", "floor_price": null },
+    { "demand": "月嫂", "scope": "海外", "region": "紐澳", "hours": "24H", "floor_price": 6200 },
+    { "demand": "月嫂", "scope": "海外", "region": "中港澳", "hours": "9H", "floor_price": null },
+    { "demand": "月嫂", "scope": "海外", "region": "中港澳", "hours": "24H", "floor_price": 6000 },
+    { "demand": "月嫂", "scope": "海外", "region": "歐洲（歐盟）", "hours": "9H", "floor_price": null },
+    { "demand": "月嫂", "scope": "海外", "region": "歐洲（歐盟）", "hours": "24H", "floor_price": 6300 },
+    { "demand": "月嫂", "scope": "海外", "region": "加拿大（其他）", "hours": "9H", "floor_price": null },
+    { "demand": "月嫂", "scope": "海外", "region": "加拿大（其他）", "hours": "24H", "floor_price": 6300 },
+    { "demand": "月嫂", "scope": "海外", "region": "美國", "hours": "9H", "floor_price": null },
+    { "demand": "月嫂", "scope": "海外", "region": "美國", "hours": "24H", "floor_price": 7300 },
+    { "demand": "月嫂", "scope": "海外", "region": "東南亞", "hours": "9H", "floor_price": null },
+    { "demand": "月嫂", "scope": "海外", "region": "東南亞", "hours": "24H", "floor_price": 6000 },
+
+    { "demand": "托育保母", "scope": "國內", "region": "北北基", "hours": "9H", "floor_price": 2400 },
+    { "demand": "托育保母", "scope": "國內", "region": "北北基", "hours": "24H", "floor_price": 3400 },
+    { "demand": "托育保母", "scope": "國內", "region": "桃竹", "hours": "9H", "floor_price": 2550 },
+    { "demand": "托育保母", "scope": "國內", "region": "桃竹", "hours": "24H", "floor_price": 3550 },
+    { "demand": "托育保母", "scope": "國內", "region": "苗中彰投", "hours": "9H", "floor_price": 2300 },
+    { "demand": "托育保母", "scope": "國內", "region": "苗中彰投", "hours": "24H", "floor_price": 3300 },
+    { "demand": "托育保母", "scope": "國內", "region": "雲嘉南高屏", "hours": "9H", "floor_price": 2300 },
+    { "demand": "托育保母", "scope": "國內", "region": "雲嘉南高屏", "hours": "24H", "floor_price": 3300 },
+    { "demand": "托育保母", "scope": "國內", "region": "宜花東", "hours": "9H", "floor_price": 2300 },
+    { "demand": "托育保母", "scope": "國內", "region": "宜花東", "hours": "24H", "floor_price": 3300 },
+    { "demand": "托育保母", "scope": "國內", "region": "離島", "hours": "9H", "floor_price": 2400 },
+    { "demand": "托育保母", "scope": "國內", "region": "離島", "hours": "24H", "floor_price": 3400 },
+    { "demand": "托育保母", "scope": "海外", "region": "紐澳", "hours": "9H", "floor_price": null },
+    { "demand": "托育保母", "scope": "海外", "region": "紐澳", "hours": "24H", "floor_price": 5600 },
+    { "demand": "托育保母", "scope": "海外", "region": "中港澳", "hours": "9H", "floor_price": null },
+    { "demand": "托育保母", "scope": "海外", "region": "中港澳", "hours": "24H", "floor_price": 5400 },
+    { "demand": "托育保母", "scope": "海外", "region": "歐洲（歐盟）", "hours": "9H", "floor_price": null },
+    { "demand": "托育保母", "scope": "海外", "region": "歐洲（歐盟）", "hours": "24H", "floor_price": 5700 },
+    { "demand": "托育保母", "scope": "海外", "region": "加拿大（其他）", "hours": "9H", "floor_price": null },
+    { "demand": "托育保母", "scope": "海外", "region": "加拿大（其他）", "hours": "24H", "floor_price": 5700 },
+    { "demand": "托育保母", "scope": "海外", "region": "美國", "hours": "9H", "floor_price": null },
+    { "demand": "托育保母", "scope": "海外", "region": "美國", "hours": "24H", "floor_price": 6700 },
+    { "demand": "托育保母", "scope": "海外", "region": "東南亞", "hours": "9H", "floor_price": null },
+    { "demand": "托育保母", "scope": "海外", "region": "東南亞", "hours": "24H", "floor_price": 5400 },
+
+    { "demand": "育嬰師", "scope": "國內", "region": "北北基", "hours": "9H", "floor_price": 2600 },
+    { "demand": "育嬰師", "scope": "國內", "region": "北北基", "hours": "24H", "floor_price": 3600 },
+    { "demand": "育嬰師", "scope": "國內", "region": "桃竹", "hours": "9H", "floor_price": 2750 },
+    { "demand": "育嬰師", "scope": "國內", "region": "桃竹", "hours": "24H", "floor_price": 3750 },
+    { "demand": "育嬰師", "scope": "國內", "region": "苗中彰投", "hours": "9H", "floor_price": 2500 },
+    { "demand": "育嬰師", "scope": "國內", "region": "苗中彰投", "hours": "24H", "floor_price": 3500 },
+    { "demand": "育嬰師", "scope": "國內", "region": "雲嘉南高屏", "hours": "9H", "floor_price": 2500 },
+    { "demand": "育嬰師", "scope": "國內", "region": "雲嘉南高屏", "hours": "24H", "floor_price": 3500 },
+    { "demand": "育嬰師", "scope": "國內", "region": "宜花東", "hours": "9H", "floor_price": 2500 },
+    { "demand": "育嬰師", "scope": "國內", "region": "宜花東", "hours": "24H", "floor_price": 3500 },
+    { "demand": "育嬰師", "scope": "國內", "region": "離島", "hours": "9H", "floor_price": 2650 },
+    { "demand": "育嬰師", "scope": "國內", "region": "離島", "hours": "24H", "floor_price": 3650 },
+    { "demand": "育嬰師", "scope": "海外", "region": "紐澳", "hours": "9H", "floor_price": null },
+    { "demand": "育嬰師", "scope": "海外", "region": "紐澳", "hours": "24H", "floor_price": 5800 },
+    { "demand": "育嬰師", "scope": "海外", "region": "中港澳", "hours": "9H", "floor_price": null },
+    { "demand": "育嬰師", "scope": "海外", "region": "中港澳", "hours": "24H", "floor_price": 5600 },
+    { "demand": "育嬰師", "scope": "海外", "region": "歐洲（歐盟）", "hours": "9H", "floor_price": null },
+    { "demand": "育嬰師", "scope": "海外", "region": "歐洲（歐盟）", "hours": "24H", "floor_price": 5900 },
+    { "demand": "育嬰師", "scope": "海外", "region": "加拿大（其他）", "hours": "9H", "floor_price": null },
+    { "demand": "育嬰師", "scope": "海外", "region": "加拿大（其他）", "hours": "24H", "floor_price": 5900 },
+    { "demand": "育嬰師", "scope": "海外", "region": "美國", "hours": "9H", "floor_price": null },
+    { "demand": "育嬰師", "scope": "海外", "region": "美國", "hours": "24H", "floor_price": 6900 },
+    { "demand": "育嬰師", "scope": "海外", "region": "東南亞", "hours": "9H", "floor_price": null },
+    { "demand": "育嬰師", "scope": "海外", "region": "東南亞", "hours": "24H", "floor_price": 5600 }
+  ]
+}

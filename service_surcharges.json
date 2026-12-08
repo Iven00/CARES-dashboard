@@ -1,0 +1,510 @@
+{
+  "meta": {
+    "title": "國內外需求項目加價費用（服務附加費）",
+    "currency": "NTD",
+    "unit": "per_day",
+    "description": "依服務需求整理國內／海外服務附加費。金額為在區域底價以外加收；「不加收」記為 0；原文未列金額記為 null。",
+    "source_files": [
+      "YesMa_CARES_國內海外月嫂報價與評核整理表_排版對齊版.docx",
+      "YesMa_CARES_國內海外托育保母報價與評核整理表_排版對齊版.docx",
+      "YesMa_CARES_國內海外育嬰師報價與評核整理表_排版對齊版.docx"
+    ],
+    "notes": [
+      "大寶照顧／大寶協助照顧四項逐項計收，合計最高＋400／日；9H 與 24H 皆適用。",
+      "月嫂海外確認修訂：雙胞胎24H 兩位陪睡＋2500、一位陪睡＋1800；美式獨棟與公寓各＋100；英文需求＋300。",
+      "托育保母／育嬰師文件附註亦載明海外雙胞胎一位陪睡＋1800、美式獨棟與公寓＋100、英文＋300；海外圖片雖列9H雙胞胎附加費，但未提供9H區域底價。",
+      "急迫加價適用範圍與重疊計收方式原文待釐清，本檔原樣保留。"
+    ],
+    "generated_at": "2026-12-07"
+  },
+  "demands": ["月嫂", "托育保母", "育嬰師"],
+  "scopes": ["國內", "海外"],
+  "surcharges": {
+    "月嫂": [
+      {
+        "item": "大寶照顧",
+        "condition": "洗澡",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶照顧",
+        "condition": "餵飯",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶照顧",
+        "condition": "飯後清潔收拾",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶照顧",
+        "condition": "生理照護",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "雙胞胎",
+        "condition": "9小時／雙胞胎照顧",
+        "domestic": 1000,
+        "overseas": null,
+        "hours": "9H"
+      },
+      {
+        "item": "雙胞胎",
+        "condition": "24小時／日間照顧兩位，含兩位陪睡",
+        "domestic": 2000,
+        "overseas": 2500,
+        "hours": "24H"
+      },
+      {
+        "item": "雙胞胎",
+        "condition": "24小時／日間照顧兩位，含夜間一位陪睡",
+        "domestic": 1500,
+        "overseas": 1800,
+        "hours": "24H"
+      },
+      {
+        "item": "餐費",
+        "condition": "四菜一湯加量",
+        "domestic": 100,
+        "overseas": 100
+      },
+      {
+        "item": "樓層費",
+        "condition": "每層",
+        "domestic": 100,
+        "overseas": 100
+      },
+      {
+        "item": "同住成員人數",
+        "condition": "1人",
+        "domestic": 50,
+        "overseas": 100
+      },
+      {
+        "item": "同住成員人數",
+        "condition": "2人",
+        "domestic": 100,
+        "overseas": 150
+      },
+      {
+        "item": "同住成員人數",
+        "condition": "3人以上",
+        "domestic": 150,
+        "overseas": 200
+      },
+      {
+        "item": "居住環境",
+        "condition": "透天",
+        "domestic": 50,
+        "overseas": null
+      },
+      {
+        "item": "居住環境",
+        "condition": "大樓",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "居住環境",
+        "condition": "美式獨棟",
+        "domestic": 50,
+        "overseas": 100
+      },
+      {
+        "item": "居住環境",
+        "condition": "公寓",
+        "domestic": 50,
+        "overseas": 100,
+        "note": "海外公寓＋100 依確認修訂補齊"
+      },
+      {
+        "item": "飲食習慣",
+        "condition": "葷食（非素食）",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "飲食習慣",
+        "condition": "素食",
+        "domestic": 100,
+        "overseas": 100
+      },
+      {
+        "item": "養寵物",
+        "condition": "有寵物（貓或狗）",
+        "domestic": 50,
+        "overseas": 50
+      },
+      {
+        "item": "養寵物",
+        "condition": "無寵物",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "代買菜",
+        "condition": "需要",
+        "domestic": 100,
+        "overseas": null
+      },
+      {
+        "item": "代買菜",
+        "condition": "不需要",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "英文需求",
+        "condition": "需要",
+        "domestic": 200,
+        "overseas": 300
+      }
+    ],
+    "托育保母": [
+      {
+        "item": "大寶協助照顧",
+        "condition": "洗澡",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶協助照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶協助照顧",
+        "condition": "餵飯",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶協助照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶協助照顧",
+        "condition": "飯後清潔收拾",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶協助照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶協助照顧",
+        "condition": "生理照護",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶協助照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "雙胞胎/大小寶一起托育",
+        "condition": "9小時／雙胞胎照顧",
+        "domestic": 1000,
+        "overseas": null,
+        "hours": "9H"
+      },
+      {
+        "item": "雙胞胎/大小寶一起托育",
+        "condition": "24小時／日間照顧兩位，含夜間一位陪睡",
+        "domestic": 1500,
+        "overseas": 1800,
+        "hours": "24H"
+      },
+      {
+        "item": "居住環境",
+        "condition": "透天",
+        "domestic": 50,
+        "overseas": null
+      },
+      {
+        "item": "居住環境",
+        "condition": "大樓",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "居住環境",
+        "condition": "美式獨棟",
+        "domestic": 50,
+        "overseas": 100
+      },
+      {
+        "item": "居住環境",
+        "condition": "公寓",
+        "domestic": 50,
+        "overseas": 100,
+        "note": "海外公寓＋100 依文件確認修訂附註"
+      },
+      {
+        "item": "養寵物",
+        "condition": "有寵物（貓或狗）",
+        "domestic": 50,
+        "overseas": 50
+      },
+      {
+        "item": "養寵物",
+        "condition": "無寵物",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "代買菜",
+        "condition": "需要",
+        "domestic": 100,
+        "overseas": null
+      },
+      {
+        "item": "代買菜",
+        "condition": "不需要",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "英文需求",
+        "condition": "需要",
+        "domestic": 200,
+        "overseas": 300
+      }
+    ],
+    "育嬰師": [
+      {
+        "item": "大寶協助照顧",
+        "condition": "洗澡",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶協助照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶協助照顧",
+        "condition": "餵飯",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶協助照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶協助照顧",
+        "condition": "飯後清潔收拾",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶協助照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "大寶協助照顧",
+        "condition": "生理照護",
+        "domestic": 100,
+        "overseas": 100,
+        "stackable_note": "與其他大寶協助照顧項目逐項計收，合計最高＋400／日"
+      },
+      {
+        "item": "雙胞胎/大小寶一起托育",
+        "condition": "9小時／雙胞胎照顧",
+        "domestic": 1000,
+        "overseas": null,
+        "hours": "9H"
+      },
+      {
+        "item": "雙胞胎/大小寶一起托育",
+        "condition": "24小時／日間照顧兩位，含夜間一位陪睡",
+        "domestic": 1500,
+        "overseas": 1800,
+        "hours": "24H"
+      },
+      {
+        "item": "額外坐大人餐食費",
+        "condition": "3菜一湯",
+        "domestic": 150,
+        "overseas": 400
+      },
+      {
+        "item": "居住環境",
+        "condition": "透天",
+        "domestic": 50,
+        "overseas": null
+      },
+      {
+        "item": "居住環境",
+        "condition": "大樓",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "居住環境",
+        "condition": "美式獨棟",
+        "domestic": 50,
+        "overseas": 100
+      },
+      {
+        "item": "居住環境",
+        "condition": "公寓",
+        "domestic": 50,
+        "overseas": 100,
+        "note": "海外公寓＋100 依文件確認修訂附註"
+      },
+      {
+        "item": "養寵物",
+        "condition": "有寵物（貓或狗）",
+        "domestic": 50,
+        "overseas": 50
+      },
+      {
+        "item": "養寵物",
+        "condition": "無寵物",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "代買菜",
+        "condition": "需要",
+        "domestic": 100,
+        "overseas": null
+      },
+      {
+        "item": "代買菜",
+        "condition": "不需要",
+        "domestic": 0,
+        "overseas": 0
+      },
+      {
+        "item": "英文需求",
+        "condition": "需要",
+        "domestic": 200,
+        "overseas": 300
+      }
+    ]
+  },
+  "urgency_surcharges": [
+    {
+      "item": "急迫性（未標區域）",
+      "condition": "30天內",
+      "amount": 3000,
+      "scope": "未標明",
+      "note": "適用國內／海外或其他情境尚未標明"
+    },
+    {
+      "item": "國外急迫性",
+      "condition": "75天內",
+      "amount": 6000,
+      "scope": "海外"
+    },
+    {
+      "item": "國外急迫性",
+      "condition": "30天內",
+      "amount": 12000,
+      "scope": "海外",
+      "note": "與75天內級距重疊時是否擇一，原文待釐清"
+    }
+  ],
+  "records": [
+    { "demand": "月嫂", "item": "大寶照顧", "condition": "洗澡", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "大寶照顧", "condition": "洗澡", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "大寶照顧", "condition": "餵飯", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "大寶照顧", "condition": "餵飯", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "大寶照顧", "condition": "飯後清潔收拾", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "大寶照顧", "condition": "飯後清潔收拾", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "大寶照顧", "condition": "生理照護", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "大寶照顧", "condition": "生理照護", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "雙胞胎", "condition": "9小時／雙胞胎照顧", "scope": "國內", "amount": 1000 },
+    { "demand": "月嫂", "item": "雙胞胎", "condition": "9小時／雙胞胎照顧", "scope": "海外", "amount": null },
+    { "demand": "月嫂", "item": "雙胞胎", "condition": "24小時／日間照顧兩位，含兩位陪睡", "scope": "國內", "amount": 2000 },
+    { "demand": "月嫂", "item": "雙胞胎", "condition": "24小時／日間照顧兩位，含兩位陪睡", "scope": "海外", "amount": 2500 },
+    { "demand": "月嫂", "item": "雙胞胎", "condition": "24小時／日間照顧兩位，含夜間一位陪睡", "scope": "國內", "amount": 1500 },
+    { "demand": "月嫂", "item": "雙胞胎", "condition": "24小時／日間照顧兩位，含夜間一位陪睡", "scope": "海外", "amount": 1800 },
+    { "demand": "月嫂", "item": "餐費", "condition": "四菜一湯加量", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "餐費", "condition": "四菜一湯加量", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "樓層費", "condition": "每層", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "樓層費", "condition": "每層", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "同住成員人數", "condition": "1人", "scope": "國內", "amount": 50 },
+    { "demand": "月嫂", "item": "同住成員人數", "condition": "1人", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "同住成員人數", "condition": "2人", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "同住成員人數", "condition": "2人", "scope": "海外", "amount": 150 },
+    { "demand": "月嫂", "item": "同住成員人數", "condition": "3人以上", "scope": "國內", "amount": 150 },
+    { "demand": "月嫂", "item": "同住成員人數", "condition": "3人以上", "scope": "海外", "amount": 200 },
+    { "demand": "月嫂", "item": "居住環境", "condition": "透天", "scope": "國內", "amount": 50 },
+    { "demand": "月嫂", "item": "居住環境", "condition": "透天", "scope": "海外", "amount": null },
+    { "demand": "月嫂", "item": "居住環境", "condition": "大樓", "scope": "國內", "amount": 0 },
+    { "demand": "月嫂", "item": "居住環境", "condition": "大樓", "scope": "海外", "amount": 0 },
+    { "demand": "月嫂", "item": "居住環境", "condition": "美式獨棟", "scope": "國內", "amount": 50 },
+    { "demand": "月嫂", "item": "居住環境", "condition": "美式獨棟", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "居住環境", "condition": "公寓", "scope": "國內", "amount": 50 },
+    { "demand": "月嫂", "item": "居住環境", "condition": "公寓", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "飲食習慣", "condition": "葷食（非素食）", "scope": "國內", "amount": 0 },
+    { "demand": "月嫂", "item": "飲食習慣", "condition": "葷食（非素食）", "scope": "海外", "amount": 0 },
+    { "demand": "月嫂", "item": "飲食習慣", "condition": "素食", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "飲食習慣", "condition": "素食", "scope": "海外", "amount": 100 },
+    { "demand": "月嫂", "item": "養寵物", "condition": "有寵物（貓或狗）", "scope": "國內", "amount": 50 },
+    { "demand": "月嫂", "item": "養寵物", "condition": "有寵物（貓或狗）", "scope": "海外", "amount": 50 },
+    { "demand": "月嫂", "item": "養寵物", "condition": "無寵物", "scope": "國內", "amount": 0 },
+    { "demand": "月嫂", "item": "養寵物", "condition": "無寵物", "scope": "海外", "amount": 0 },
+    { "demand": "月嫂", "item": "代買菜", "condition": "需要", "scope": "國內", "amount": 100 },
+    { "demand": "月嫂", "item": "代買菜", "condition": "需要", "scope": "海外", "amount": null },
+    { "demand": "月嫂", "item": "代買菜", "condition": "不需要", "scope": "國內", "amount": 0 },
+    { "demand": "月嫂", "item": "代買菜", "condition": "不需要", "scope": "海外", "amount": 0 },
+    { "demand": "月嫂", "item": "英文需求", "condition": "需要", "scope": "國內", "amount": 200 },
+    { "demand": "月嫂", "item": "英文需求", "condition": "需要", "scope": "海外", "amount": 300 },
+
+    { "demand": "托育保母", "item": "大寶協助照顧", "condition": "洗澡", "scope": "國內", "amount": 100 },
+    { "demand": "托育保母", "item": "大寶協助照顧", "condition": "洗澡", "scope": "海外", "amount": 100 },
+    { "demand": "托育保母", "item": "大寶協助照顧", "condition": "餵飯", "scope": "國內", "amount": 100 },
+    { "demand": "托育保母", "item": "大寶協助照顧", "condition": "餵飯", "scope": "海外", "amount": 100 },
+    { "demand": "托育保母", "item": "大寶協助照顧", "condition": "飯後清潔收拾", "scope": "國內", "amount": 100 },
+    { "demand": "托育保母", "item": "大寶協助照顧", "condition": "飯後清潔收拾", "scope": "海外", "amount": 100 },
+    { "demand": "托育保母", "item": "大寶協助照顧", "condition": "生理照護", "scope": "國內", "amount": 100 },
+    { "demand": "托育保母", "item": "大寶協助照顧", "condition": "生理照護", "scope": "海外", "amount": 100 },
+    { "demand": "托育保母", "item": "雙胞胎/大小寶一起托育", "condition": "9小時／雙胞胎照顧", "scope": "國內", "amount": 1000 },
+    { "demand": "托育保母", "item": "雙胞胎/大小寶一起托育", "condition": "9小時／雙胞胎照顧", "scope": "海外", "amount": null },
+    { "demand": "托育保母", "item": "雙胞胎/大小寶一起托育", "condition": "24小時／日間照顧兩位，含夜間一位陪睡", "scope": "國內", "amount": 1500 },
+    { "demand": "托育保母", "item": "雙胞胎/大小寶一起托育", "condition": "24小時／日間照顧兩位，含夜間一位陪睡", "scope": "海外", "amount": 1800 },
+    { "demand": "托育保母", "item": "居住環境", "condition": "透天", "scope": "國內", "amount": 50 },
+    { "demand": "托育保母", "item": "居住環境", "condition": "透天", "scope": "海外", "amount": null },
+    { "demand": "托育保母", "item": "居住環境", "condition": "大樓", "scope": "國內", "amount": 0 },
+    { "demand": "托育保母", "item": "居住環境", "condition": "大樓", "scope": "海外", "amount": 0 },
+    { "demand": "托育保母", "item": "居住環境", "condition": "美式獨棟", "scope": "國內", "amount": 50 },
+    { "demand": "托育保母", "item": "居住環境", "condition": "美式獨棟", "scope": "海外", "amount": 100 },
+    { "demand": "托育保母", "item": "居住環境", "condition": "公寓", "scope": "國內", "amount": 50 },
+    { "demand": "托育保母", "item": "居住環境", "condition": "公寓", "scope": "海外", "amount": 100 },
+    { "demand": "托育保母", "item": "養寵物", "condition": "有寵物（貓或狗）", "scope": "國內", "amount": 50 },
+    { "demand": "托育保母", "item": "養寵物", "condition": "有寵物（貓或狗）", "scope": "海外", "amount": 50 },
+    { "demand": "托育保母", "item": "養寵物", "condition": "無寵物", "scope": "國內", "amount": 0 },
+    { "demand": "托育保母", "item": "養寵物", "condition": "無寵物", "scope": "海外", "amount": 0 },
+    { "demand": "托育保母", "item": "代買菜", "condition": "需要", "scope": "國內", "amount": 100 },
+    { "demand": "托育保母", "item": "代買菜", "condition": "需要", "scope": "海外", "amount": null },
+    { "demand": "托育保母", "item": "代買菜", "condition": "不需要", "scope": "國內", "amount": 0 },
+    { "demand": "托育保母", "item": "代買菜", "condition": "不需要", "scope": "海外", "amount": 0 },
+    { "demand": "托育保母", "item": "英文需求", "condition": "需要", "scope": "國內", "amount": 200 },
+    { "demand": "托育保母", "item": "英文需求", "condition": "需要", "scope": "海外", "amount": 300 },
+
+    { "demand": "育嬰師", "item": "大寶協助照顧", "condition": "洗澡", "scope": "國內", "amount": 100 },
+    { "demand": "育嬰師", "item": "大寶協助照顧", "condition": "洗澡", "scope": "海外", "amount": 100 },
+    { "demand": "育嬰師", "item": "大寶協助照顧", "condition": "餵飯", "scope": "國內", "amount": 100 },
+    { "demand": "育嬰師", "item": "大寶協助照顧", "condition": "餵飯", "scope": "海外", "amount": 100 },
+    { "demand": "育嬰師", "item": "大寶協助照顧", "condition": "飯後清潔收拾", "scope": "國內", "amount": 100 },
+    { "demand": "育嬰師", "item": "大寶協助照顧", "condition": "飯後清潔收拾", "scope": "海外", "amount": 100 },
+    { "demand": "育嬰師", "item": "大寶協助照顧", "condition": "生理照護", "scope": "國內", "amount": 100 },
+    { "demand": "育嬰師", "item": "大寶協助照顧", "condition": "生理照護", "scope": "海外", "amount": 100 },
+    { "demand": "育嬰師", "item": "雙胞胎/大小寶一起托育", "condition": "9小時／雙胞胎照顧", "scope": "國內", "amount": 1000 },
+    { "demand": "育嬰師", "item": "雙胞胎/大小寶一起托育", "condition": "9小時／雙胞胎照顧", "scope": "海外", "amount": null },
+    { "demand": "育嬰師", "item": "雙胞胎/大小寶一起托育", "condition": "24小時／日間照顧兩位，含夜間一位陪睡", "scope": "國內", "amount": 1500 },
+    { "demand": "育嬰師", "item": "雙胞胎/大小寶一起托育", "condition": "24小時／日間照顧兩位，含夜間一位陪睡", "scope": "海外", "amount": 1800 },
+    { "demand": "育嬰師", "item": "額外坐大人餐食費", "condition": "3菜一湯", "scope": "國內", "amount": 150 },
+    { "demand": "育嬰師", "item": "額外坐大人餐食費", "condition": "3菜一湯", "scope": "海外", "amount": 400 },
+    { "demand": "育嬰師", "item": "居住環境", "condition": "透天", "scope": "國內", "amount": 50 },
+    { "demand": "育嬰師", "item": "居住環境", "condition": "透天", "scope": "海外", "amount": null },
+    { "demand": "育嬰師", "item": "居住環境", "condition": "大樓", "scope": "國內", "amount": 0 },
+    { "demand": "育嬰師", "item": "居住環境", "condition": "大樓", "scope": "海外", "amount": 0 },
+    { "demand": "育嬰師", "item": "居住環境", "condition": "美式獨棟", "scope": "國內", "amount": 50 },
+    { "demand": "育嬰師", "item": "居住環境", "condition": "美式獨棟", "scope": "海外", "amount": 100 },
+    { "demand": "育嬰師", "item": "居住環境", "condition": "公寓", "scope": "國內", "amount": 50 },
+    { "demand": "育嬰師", "item": "居住環境", "condition": "公寓", "scope": "海外", "amount": 100 },
+    { "demand": "育嬰師", "item": "養寵物", "condition": "有寵物（貓或狗）", "scope": "國內", "amount": 50 },
+    { "demand": "育嬰師", "item": "養寵物", "condition": "有寵物（貓或狗）", "scope": "海外", "amount": 50 },
+    { "demand": "育嬰師", "item": "養寵物", "condition": "無寵物", "scope": "國內", "amount": 0 },
+    { "demand": "育嬰師", "item": "養寵物", "condition": "無寵物", "scope": "海外", "amount": 0 },
+    { "demand": "育嬰師", "item": "代買菜", "condition": "需要", "scope": "國內", "amount": 100 },
+    { "demand": "育嬰師", "item": "代買菜", "condition": "需要", "scope": "海外", "amount": null },
+    { "demand": "育嬰師", "item": "代買菜", "condition": "不需要", "scope": "國內", "amount": 0 },
+    { "demand": "育嬰師", "item": "代買菜", "condition": "不需要", "scope": "海外", "amount": 0 },
+    { "demand": "育嬰師", "item": "英文需求", "condition": "需要", "scope": "國內", "amount": 200 },
+    { "demand": "育嬰師", "item": "英文需求", "condition": "需要", "scope": "海外", "amount": 300 }
+  ]
+}

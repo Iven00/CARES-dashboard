@@ -1,0 +1,706 @@
+{
+  "schema": "F-0.5",
+  "tickets": {
+    "T-001": {
+      "version": "1",
+      "parent_task": "K1.1.1",
+      "owner": "",
+      "features": [
+        "後台讀取報價公式"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-002": {
+      "version": "1",
+      "parent_task": "K1.1.2",
+      "owner": "",
+      "features": [
+        "單位定為每日新台幣"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-001": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-003": {
+      "version": "1",
+      "parent_task": "K1.2.1",
+      "owner": "",
+      "features": [
+        "4 小時不查底價"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-004": {
+      "version": "1",
+      "parent_task": "K2.1.1",
+      "owner": "",
+      "features": [
+        "建立 SQLite 與四張表"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-005": {
+      "version": "1",
+      "parent_task": "K2.1.2",
+      "owner": "",
+      "features": [
+        "定四張表的主鍵"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-004": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-006": {
+      "version": "1",
+      "parent_task": "K2.2.1",
+      "owner": "",
+      "features": [
+        "灌入區域最低價"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-007": {
+      "version": "1",
+      "parent_task": "K2.2.2",
+      "owner": "",
+      "features": [
+        "灌入六區縣市對照"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-008": {
+      "version": "1",
+      "parent_task": "K2.2.3",
+      "owner": "",
+      "features": [
+        "需求單地區對到六區"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-007": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-009": {
+      "version": "1",
+      "parent_task": "K2.3.1",
+      "owner": "",
+      "features": [
+        "灌入服務附加費價目"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-010": {
+      "version": "1",
+      "parent_task": "K2.3.2",
+      "owner": "",
+      "features": [
+        "固定表與爬蟲分開重灌"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-006": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        },
+        "T-009": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-011": {
+      "version": "1",
+      "parent_task": "K2.4.1",
+      "owner": "",
+      "features": [
+        "以 order_key 存案件附加費"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-012": {
+      "version": "1",
+      "parent_task": "K2.5.1",
+      "owner": "",
+      "features": [
+        "存月嫂國內海外淨和"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-013": {
+      "version": "1",
+      "parent_task": "K3.1.1",
+      "owner": "",
+      "features": [
+        "姓名下顯示底價／附加費"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-014": {
+      "version": "1",
+      "parent_task": "K3.1.2",
+      "owner": "",
+      "features": [
+        "用四個鍵查底價"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-006": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        },
+        "T-008": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-015": {
+      "version": "1",
+      "parent_task": "K3.2.1",
+      "owner": "",
+      "features": [
+        "只加一欄加值／報價"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-016": {
+      "version": "1",
+      "parent_task": "K3.2.2",
+      "owner": "",
+      "features": [
+        "斜線顯示兩個數"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-015": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-017": {
+      "version": "1",
+      "parent_task": "K3.3.1",
+      "owner": "",
+      "features": [
+        "快取底價加個人加減價"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-018": {
+      "version": "1",
+      "parent_task": "K3.3.2",
+      "owner": "",
+      "features": [
+        "最終報價不寫入月嫂列"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-012": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-019": {
+      "version": "1",
+      "parent_task": "K3.3.3",
+      "owner": "",
+      "features": [
+        "附加費變動只做批次加法"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-017": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-020": {
+      "version": "1",
+      "parent_task": "K4.1.1",
+      "owner": "",
+      "features": [
+        "選單依案件過濾"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-009": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-021": {
+      "version": "1",
+      "parent_task": "K4.1.2",
+      "owner": "",
+      "features": [
+        "跨項目可同時勾"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-020": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-022": {
+      "version": "1",
+      "parent_task": "K4.1.3",
+      "owner": "",
+      "features": [
+        "同項目單選"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-023": {
+      "version": "1",
+      "parent_task": "K4.1.4",
+      "owner": "",
+      "features": [
+        "大寶四項上限 400"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-024": {
+      "version": "1",
+      "parent_task": "K4.1.5",
+      "owner": "",
+      "features": [
+        "樓層費依層數計價"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-025": {
+      "version": "1",
+      "parent_task": "K4.1.6",
+      "owner": "",
+      "features": [
+        "急迫加價不進選單"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-026": {
+      "version": "1",
+      "parent_task": "K4.2.1",
+      "owner": "",
+      "features": [
+        "未勾選顯示 0"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-013": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-027": {
+      "version": "1",
+      "parent_task": "K4.3.1",
+      "owner": "",
+      "features": [
+        "存檔只寫一筆案件"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-011": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-028": {
+      "version": "1",
+      "parent_task": "K4.3.2",
+      "owner": "",
+      "features": [
+        "所有列一起改右側報價"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-019": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-029": {
+      "version": "1",
+      "parent_task": "K5.1.1",
+      "owner": "",
+      "features": [
+        "淨和只含加值與扣分"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-030": {
+      "version": "1",
+      "parent_task": "K5.1.2",
+      "owner": "",
+      "features": [
+        "入職門檻不進淨和"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-031": {
+      "version": "1",
+      "parent_task": "K5.1.3",
+      "owner": "",
+      "features": [
+        "依服務類型與國內海外取淨和"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-012": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-032": {
+      "version": "1",
+      "parent_task": "K5.2.1",
+      "owner": "",
+      "features": [
+        "計算缺證扣分"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-033": {
+      "version": "1",
+      "parent_task": "K5.3.1",
+      "owner": "",
+      "features": [
+        "組出缺項標記"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-034": {
+      "version": "1",
+      "parent_task": "K5.3.2",
+      "owner": "",
+      "features": [
+        "沒有起始年的扣分"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-035": {
+      "version": "1",
+      "parent_task": "K5.3.3",
+      "owner": "",
+      "features": [
+        "沒有服務小時數記 0"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-036": {
+      "version": "1",
+      "parent_task": "K5.3.4",
+      "owner": "",
+      "features": [
+        "解約率沒有歸因"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-037": {
+      "version": "1",
+      "parent_task": "K5.4.1",
+      "owner": "",
+      "features": [
+        "排除配合度"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-038": {
+      "version": "1",
+      "parent_task": "K5.4.2",
+      "owner": "",
+      "features": [
+        "排除科系"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-030": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-039": {
+      "version": "1",
+      "parent_task": "K6.1.1",
+      "owner": "",
+      "features": [
+        "放上更新表單資料按鈕"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-040": {
+      "version": "1",
+      "parent_task": "K6.1.2",
+      "owner": "",
+      "features": [
+        "後台執行 run.bat"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {}
+    },
+    "T-043": {
+      "version": "1",
+      "parent_task": "K6.1.3",
+      "owner": "",
+      "features": [
+        "擋住連點"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-040": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-044": {
+      "version": "1",
+      "parent_task": "K6.1.4",
+      "owner": "",
+      "features": [
+        "重爬更新 input 資料"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-040": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-041": {
+      "version": "1",
+      "parent_task": "K6.2.1",
+      "owner": "",
+      "features": [
+        "成功後重算個人加減價"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-040": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        },
+        "T-044": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    },
+    "T-042": {
+      "version": "1",
+      "parent_task": "K6.2.2",
+      "owner": "",
+      "features": [
+        "不重灌固定表、不清勾選"
+      ],
+      "allowed_scope": [],
+      "excluded_scope": [],
+      "allowed_paths": [],
+      "dor_conditions": [],
+      "upstream": {
+        "T-041": {
+          "artifact": "",
+          "artifact_path": "",
+          "evidence": ""
+        }
+      }
+    }
+  }
+}

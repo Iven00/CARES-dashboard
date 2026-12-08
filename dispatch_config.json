@@ -1,0 +1,38 @@
+{
+  "schema": "cares-dispatch-config-1",
+  "_note": "capacity 與 workers 由此檔讀取；不寫死在腳本裡。workers 名稱只是邏輯槽位標籤，Cursor CLI 一個票一個行程。",
+  "capacity": 5,
+  "workspace": "C:\\CODEs\\CARES",
+  "state_dir": "dispatch_state",
+  "accept_mode": "first_output",
+  "accept_timeout_sec": 30,
+  "worker_timeout_min": 60,
+  "auto_deliver_on_evidence": false,
+  "allowed_owners": ["Cursor worker pool"],
+  "workers": [
+    { "id": "W1", "name": "比對遠端服務標籤來源" },
+    { "id": "W2", "name": "抽樣需求單服務項目" },
+    { "id": "W3", "name": "讀需求單服務項目欄" },
+    { "id": "W4", "name": "二進位抽服務項目" },
+    { "id": "W5", "name": "找姓名下服務項目摘要" }
+  ],
+  "worker": {
+    "command": "cursor-agent",
+    "args": ["--print", "--force", "--output-format", "stream-json", "--workspace", "{cwd}"],
+    "model": "",
+    "require_api_key": true,
+    "_note": "Cursor CLI 旗標請先在本機用 cursor-agent --help 核對：舊版為 --print/--force/--workspace，新版 Grok Build 為 -p/--always-approve/--cwd。提示文字以最後一個參數傳入。"
+  },
+  "lint": {
+    "_note": "程式只做可決定的後置檢查；怎麼拆票由模型判斷。單一功能以 ticket_meta.json 的 features（必須恰好 1 個）為準。heuristic_enabled 只會產生警告 W10，不擋票。",
+    "heuristic_enabled": false,
+    "id_pattern": "^T-[0-9A-Z]{1,6}$",
+    "parent_task_pattern": "^K\\d+(\\.\\d+)+$",
+    "area_patterns": [
+      { "pattern": "\\.html$|\\.css$|run\\.js$|ui/", "area": "ui" },
+      { "pattern": "\\.json$|\\.sqlite$|\\.db$|data/", "area": "data" },
+      { "pattern": "\\.py$|\\.bat$|scraper/|ScraperForForm", "area": "backend" },
+      { "pattern": "\\.md$|docs/", "area": "docs" }
+    ]
+  }
+}

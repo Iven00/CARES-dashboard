@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "每日最終報價公式（已定案）",
+    "currency": "NTD",
+    "unit": "per_day",
+    "generated_at": "2026-12-07"
+  },
+  "formula": "每日最終報價＝區域最低價＋服務附加費＋個人加減價",
+  "components": [
+    {
+      "name": "區域最低價",
+      "source": "market_floor_prices.json"
+    },
+    {
+      "name": "服務附加費",
+      "source": "service_surcharges.json"
+    },
+    {
+      "name": "個人加減價",
+      "source": "personal_value_add_definitions.json",
+      "note": "各項淨和（可正可負）"
+    }
+  ],
+  "ownership": {
+    "區域最低價": "固定表，只在規則改版時重灌",
+    "服務附加費": "固定表，只在規則改版時重灌",
+    "案件服務附加費": "跟著案件",
+    "月嫂個人加減價": "跟著月嫂"
+  },
+  "exclusions": ["配合度", "科系"],
+  "personal_missing": {
+    "rule": "能算的先顯示淨和。缺項若規則要扣分，直接扣進淨和。無需扣分的該項填 0，並標「缺項」。"
+  },
+  "ui": {
+    "surcharge_when_unselected": 0,
+    "unselected_note": "未勾選顯示 0，不是「未輸入」。此 0 仍可點開多選。畫面上的「未輸入」一律改為顯示 0。",
+    "level_column": {
+      "title": "加值／報價",
+      "place": "月嫂級別右邊",
+      "columns": 1,
+      "shows": "{個人加減價}/{每日最終報價}"
+    },
+    "name_line": "{區域最低價}/{服務附加費}"
+  },
+  "quote_cache": {
+    "stored_on_caregiver_row": false,
+    "row_base": "區域最低價＋個人加減價",
+    "on_surcharge_change": "不重跑公式、不重查表。用新的服務附加費對所有列做一次批次加法，更新同一欄「加值／報價」裡斜線右側的每日最終報價。"
+  },
+  "surcharge_selection": {
+    "across_items": "可同時勾選（樓層費、餐費、雙胞胎等）",
+    "within_item": "單選（同住人數、居住環境、飲食、寵物、代買菜）",
+    "elder_child_care": "大寶照顧四項可複選，合計上限每日 +400",
+    "floor_fee": "填層數，每層 100，不是打勾",
+    "urgency": "急迫加價原文未釐清，不放進選單"
+  },
+  "region_crosswalk": {
+    "file": "market_floor_prices.json",
+    "section": "區域對照",
+    "regions": ["R1 北北基", "R2 桃竹", "R3 苗中彰投", "R4 雲嘉南高屏", "R5 宜花東", "R6 離島"],
+    "note": "各區含縣市清單。桃竹不含苗栗；苗栗在苗中彰投。"
+  },
+  "hours_4h": {
+    "floor_price": null,
+    "reason": "2026 年需求單無 4 小時需求，不是定義遺漏。"
+  },
+  "crawler": {
+    "trigger": "直接呼叫 run.bat",
+    "upstream": "https://github.com/Iven00/CARES_ERPFormsLoad.git"
+  }
+}
